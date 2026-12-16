@@ -5,22 +5,6 @@
 
 export const NEWS = [
   {
-    slug: 'ummix-ads-chega-a-sao-paulo',
-    date: '2026-12-16',
-    kicker: 'Expansão',
-    title: 'Ummix Ads chega a São Paulo',
-    summary:
-      'Agências e anunciantes paulistas passam a planejar e comprar rádio e TV pela plataforma da Ummix Ads, com compra por público e relatório de veiculação.',
-    image: '/assets/noticias/sao-paulo.jpg',
-    imageAlt: 'Fachada do World Trade Center, em São Paulo',
-    body: [
-      'A Ummix Ads abre a praça de São Paulo. Agências, gestores de tráfego e anunciantes do estado passam a planejar, contratar e acompanhar campanhas de rádio e TV pela plataforma da Ummix Ads.',
-      'O planejamento parte do público que a marca quer atingir. Com critérios como localização, perfil e horário, a plataforma seleciona os veículos e as faixas de horário, estima o alcance e a frequência e mostra o investimento antes da compra.',
-      'A compra é feita por CPM, o custo por mil impressões, e começa a partir de 1.000 pessoas de público, sem valor mínimo em reais.',
-      'Depois da veiculação, o anunciante recebe o relatório da campanha, com a auditoria de veiculação da Ummix Ads, para comparar o que foi ao ar com o que foi contratado.',
-    ],
-  },
-  {
     slug: 'ummix-awards-2027',
     date: '2026-12-16',
     kicker: 'Lançamento em 4 de janeiro',
@@ -59,12 +43,12 @@ export const NEWS = [
     kicker: 'World Creativity Organization',
     title: 'Ummix Ads recebe o Prêmio Brasil Criativo 2026',
     summary:
-      'O certificado foi entregue no palco da etapa nacional do prêmio, em São Paulo.',
+      'A Ummix Ads recebeu a homenagem Criativos do Brasil, da World Creativity Organization, no 6º Prêmio Brasil Criativo.',
     image: '/assets/noticias/premio-brasil-criativo.jpg',
-    imageAlt: 'Edy Medrado recebe o certificado do Prêmio Brasil Criativo 2026 no palco da etapa nacional, em São Paulo',
+    imageAlt: 'Edy Medrado recebe o certificado do Prêmio Brasil Criativo 2026, em São Paulo',
     body: [
-      'A Ummix Ads está entre as vencedoras do 6º Prêmio Brasil Criativo, da World Creativity Organization, na categoria Tecnologia.',
-      'O certificado foi entregue em 2 de dezembro de 2026, no palco da etapa nacional do prêmio, em São Paulo.',
+      'A Ummix Ads recebeu a homenagem Criativos do Brasil no 6º Prêmio Brasil Criativo, da World Creativity Organization, na categoria Tecnologia.',
+      'O certificado foi entregue em 2 de dezembro de 2026, em São Paulo.',
     ],
   },
   {
