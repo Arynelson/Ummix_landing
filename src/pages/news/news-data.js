@@ -25,7 +25,7 @@ export const NEWS = [
     slug: 'desafio-de-inovacao-nib',
     date: '2026-12-09',
     kicker: 'ABDI',
-    title: 'Ummix Ads fica em 1º lugar no Desafio de Inovação NIB, da ABDI',
+    title: 'Ummix Ads fica em 1º lugar no Desafio de Inovação NIB com central de inteligência de dados',
     summary:
       'A proposta de uma central de inteligência territorial para a indústria recebeu nota máxima da banca e R$ 50 mil para a prova de conceito.',
     image: '/assets/noticias/desafio-de-inovacao-nib.jpg',
@@ -47,8 +47,8 @@ export const NEWS = [
     image: '/assets/noticias/premio-brasil-criativo.jpg',
     imageAlt: 'Edy Medrado recebe o certificado do Prêmio Brasil Criativo 2026, em São Paulo',
     body: [
-      'A Ummix Ads recebeu a homenagem Criativos do Brasil no 6º Prêmio Brasil Criativo, da World Creativity Organization, na categoria Tecnologia.',
-      'O certificado foi entregue em 2 de dezembro de 2026, em São Paulo.',
+      'A World Creativity Organization prestou homenagem a Edy Medrado, da Ummix Ads, pela contribuição à criatividade brasileira, reconhecida na edição local do Prêmio Mais Criativa.',
+      'A homenagem integra o Criativos do Brasil, formato especial da 6ª edição do Prêmio Brasil Criativo, e foi concedida em 2 de dezembro de 2026, em São Paulo, na cerimônia de encerramento do Ano da Criatividade no Brasil 2026.',
     ],
   },
   {
