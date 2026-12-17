@@ -95,7 +95,7 @@ export default function Header({ active, surface = 'overlay', portugueseOnly = f
           <Logo variant={usesDarkInk ? 'vermelha' : 'branca'} height={28} />
         </a>
 
-        <nav aria-label={labels.mainNavigation} className="hidden items-center gap-4 text-sm font-semibold lg:flex lg:gap-6">
+        <nav aria-label={labels.mainNavigation} className="hidden items-center gap-4 text-sm font-semibold lg:flex lg:gap-4 xl:gap-6">
           {navigationItems.map(({ href, active: activePath, label, children }) => {
             const isCurrent = active === activePath
             const link = (
