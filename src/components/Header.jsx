@@ -4,7 +4,7 @@ import { getLocalizedPath, useLocale } from '../LocaleProvider.jsx'
 import { LABELS } from '../i18n-labels.js'
 import { Button, Logo } from '../ds/components'
 
-export default function Header({ active, surface = 'overlay' }) {
+export default function Header({ active, surface = 'overlay', portugueseOnly = false }) {
   const { locale, rememberLocale } = useLocale()
   const labels = LABELS[locale]
   const [scrolled, setScrolled] = useState(false)
@@ -25,6 +25,8 @@ export default function Header({ active, surface = 'overlay' }) {
     },
     { href: '/monetize', active: '/monetize', label: labels.monetize },
     { href: '/premios', active: '/premios', label: labels.awards },
+    // Notícias existem só em português.
+    ...(locale === 'pt' ? [{ href: '/noticias', active: '/noticias', label: labels.news }] : []),
   ]
 
   useEffect(() => {
@@ -59,7 +61,7 @@ export default function Header({ active, surface = 'overlay' }) {
         return (
           <a
             key={option}
-            href={getLocalizedPath(option)}
+            href={portugueseOnly && option !== 'pt' ? getLocalizedPath(option, '/') : getLocalizedPath(option)}
             aria-label={optionLabel}
             aria-current={selected ? 'page' : undefined}
             lang={option === 'pt' ? 'pt-BR' : option}
@@ -93,7 +95,7 @@ export default function Header({ active, surface = 'overlay' }) {
           <Logo variant={usesDarkInk ? 'vermelha' : 'branca'} height={28} />
         </a>
 
-        <nav aria-label={labels.mainNavigation} className="hidden items-center gap-4 text-sm font-semibold lg:flex lg:gap-6">
+        <nav aria-label={labels.mainNavigation} className="hidden items-center gap-4 text-sm font-semibold lg:flex lg:gap-4 xl:gap-6">
           {navigationItems.map(({ href, active: activePath, label, children }) => {
             const isCurrent = active === activePath
             const link = (

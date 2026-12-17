@@ -20,7 +20,7 @@ function localeFromPath(pathname) {
 }
 
 function isPortuguesePagePath(pathname) {
-  return /^\/(cashback|partner|monetize|investidores|premios)(?:\.html)?\/?$/.test(pathname)
+  return /^\/(cashback|partner|monetize|investidores|premios)(?:\.html)?\/?$/.test(pathname) || /^\/noticias(?:\.html)?(?:\/[a-z0-9-]+)?\/?$/.test(pathname)
 }
 
 function localeFromCountry(country) {

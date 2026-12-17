@@ -98,6 +98,12 @@ function FeaturedRecognition({ award, locale, copy }) {
           <Meta label={copy.awardsSection.fields.category} value={category} wide />
           <Meta label={copy.awardsSection.fields.organizer} value={award.organizer} wide />
         </dl>
+        {award.newsSlug ? (
+          <a href={`/noticias/${award.newsSlug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+            {copy.awardsSection.readNews}
+            <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+          </a>
+        ) : null}
       </div>
     </article>
   )
@@ -129,6 +135,12 @@ function CompactAwardCard({ award, locale, copy, index }) {
         <Meta label={copy.awardsSection.fields.category} value={category} wide />
         <Meta label={copy.awardsSection.fields.organizer} value={award.organizer} wide />
       </dl>
+      {award.newsSlug ? (
+        <a href={`/noticias/${award.newsSlug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+          {copy.awardsSection.readNews}
+          <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+        </a>
+      ) : null}
     </article>
   )
 }
