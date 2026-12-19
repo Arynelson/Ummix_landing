@@ -162,28 +162,24 @@ $forms = [
     'campaign' => [
         'subject' => 'Ummix | Lead (LP campanha)',
         'name_field' => 'name',
-        'cc' => ['midiaummix@googlegroups.com'],
         'required' => ['name', 'email', 'phone', 'already_advertised_radio_tv'],
         'fields' => ['name' => 'Nome', 'email' => 'E-mail', 'phone' => 'Telefone', 'already_advertised_radio_tv' => 'Já anunciou em rádio e TV?'],
     ],
     'contact' => [
         'subject' => 'Ummix | Contato',
         'name_field' => 'name',
-        'cc' => ['falecoma@ummix.com.br', 'bruno.araujo@ummix.com.br'],
         'required' => ['name', 'email', 'phone'],
         'fields' => ['name' => 'Nome', 'email' => 'E-mail', 'phone' => 'Telefone', 'message' => 'Mensagem'],
     ],
     'partner' => [
         'subject' => 'Ummix | Partner',
         'name_field' => 'nome',
-        'cc' => ['falecoma@ummix.com.br', 'bruno.araujo@ummix.com.br'],
         'required' => ['nome', 'email', 'empresa', 'telefone'],
         'fields' => ['nome' => 'Nome', 'email' => 'E-mail', 'empresa' => 'Empresa', 'telefone' => 'Telefone'],
     ],
     'monetize' => [
         'subject' => 'Ummix | Cadastro de veículo',
         'name_field' => 'nomeResponsavel',
-        'cc' => ['falecoma@ummix.com.br'],
         'required' => ['nomeVeiculo', 'nomeResponsavel', 'email', 'whatsapp'],
         'fields' => [
             'nomeVeiculo' => 'Veículo', 'tipoVeiculo' => 'Tipo de veículo', 'razaoSocial' => 'Razão social',
@@ -282,8 +278,8 @@ $subject = $form['subject'] . ' | ' . $subjectName;
 if ($preRegistration !== null && !$preRegistration['saved']) $subject = '[Pré-cadastro pendente] ' . $subject;
 $payload = [
     'sender' => ['email' => $senderEmail, 'name' => $senderName],
-    'to' => [['email' => 'tecnologia@ummix.com.br']],
-    'cc' => array_map(static fn (string $address): array => ['email' => $address], $form['cc']),
+    // Formulários do site vão para o grupo de mídia (a Flora participa e faz o receptivo). Decisão do Edy (19/12/2026).
+    'to' => [['email' => 'midiaummix@googlegroups.com']],
     'replyTo' => ['email' => $email],
     'subject' => $subject,
     'htmlContent' => '<html><body><pre style="font:14px/1.5 sans-serif;white-space:pre-wrap">' . htmlspecialchars(implode("\n", $lines), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</pre></body></html>',

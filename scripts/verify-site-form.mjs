@@ -115,6 +115,8 @@ try {
     }
     if (mail.length) {
       assert.equal(mail[0].payload.replyTo.email, 'maria@example.test')
+      assert.deepEqual(mail[0].payload.to, [{ email: 'midiaummix@googlegroups.com' }])
+      assert.equal(mail[0].payload.cc, undefined)
       assert(mail[0].payload.subject.includes('Maria Silva'))
       assert(!mail[0].payload.textContent.includes('private-upstream-marker'))
       assert(!mail[0].headers.some((header) => /x-service-token/i.test(header)))
