@@ -4,7 +4,7 @@ Prévia navegável da nova home do site, no design system oficial (tokens, logo,
 
 ## Como abrir
 
-O simulador carrega `cidades.json` e `veiculos.json`, então abra por um servidor local (abrir o arquivo direto no navegador não carrega as listas):
+O simulador carrega `cidades.json` e `veiculos/lista.json`, então abra por um servidor local (abrir o arquivo direto no navegador não carrega as listas):
 
 ```
 npx serve prototipos/nova-home
@@ -87,9 +87,11 @@ npx serve prototipos/nova-home
   - **Cidade de nascimento** é um campo com busca entre os municípios do Brasil.
 - **Veículos:**
   - título "Veículos com este inventário disponível";
-  - **vêm da base de pesquisa da Ummix (out/2025)**: aparecem só os citados na praça escolhida, em ordem alfabética. O campo `p` do `veiculos.json` diz em quais praças; não há sorteio nem nome genérico;
+  - **vêm da base de pesquisa da Ummix (out/2025)**: aparecem só os citados na praça escolhida, em ordem alfabética, com a frequência embaixo do nome (separa homônimas). O campo `pracas` da lista diz em quais praças; não há sorteio nem nome genérico;
+  - aparecem 9 e o botão "Ver todos os N veículos" abre o resto; sem logo, o bloco mostra "FM" ou "TV" e o nome;
   - em cidade fora da pesquisa, a lista não aparece e a nota diz que os veículos são definidos no plano final;
-  - na versão final, o ideal é a lista vir da API da plataforma, já considerando os filtros, e só com os nomes;
+  - **a lista mora na pasta `veiculos/`** (`lista.json` + `logos/`). Ela é gerada da planilha de veículos da Ummix: não editar à mão. Ao trocar a lista, mudar o `?v=` do `fetch`;
+  - **na versão final, o ideal é ler o cadastro de veículos da plataforma.** Ele já tem nome, cidade e logo, e a rota do logo já é aberta; falta uma rota pública, só de leitura, que devolva nome, frequência e logo dos veículos ativos por cidade (a atual, `GET /media-vehicles/region`, exige login);
   - a nota avisa que a entrega pode ser nesses ou em outros veículos com o mesmo perfil;
   - **sem afinidade, nota ou ranking, e sem cidade**;
   - **TV Anhanguera, CBN e Eysecor não aparecem** no site.
@@ -101,13 +103,14 @@ npx serve prototipos/nova-home
 | `index.html` | A prévia completa. O CSS e o script do simulador ficam no próprio arquivo, legíveis; logos de canais e ícones, embutidos |
 | `img/` | Fotos dos prêmios (800×450) e logos das entidades (`img/logos/`) |
 | `cidades.json` | 5.571 municípios do IBGE |
-| `veiculos.json` | Logos, nomes e praças dos veículos (da base de pesquisa) |
+| `veiculos/lista.json` | Nome, tipo, frequência, praças e logo dos veículos |
+| `veiculos/logos/` | Logos dos veículos (PNG até 260×120) |
 
 ## Para colocar no ar
 
 - **Home:**
   - recriar em React (`src/App.jsx` e `src/components/home/`) com os componentes de `src/ds/` e o conteúdo nos 3 idiomas (`src/home-copy.js`);
-  - o simulador pode virar um componente próprio que lê `cidades.json` e `veiculos.json` de `public/`.
+  - o simulador pode virar um componente próprio que lê `cidades.json` e a pasta `veiculos/` de `public/`.
 - **Outros ajustes no site:**
   - a página `/monetize` passa a ser **"Cadastre seu veículo"**, no novo modelo; os links da home já usam esse nome e ainda apontam para `/monetize`;
   - na plataforma, a compra mínima é de 1.000 impressões por inserção: em rádio e TV continua sendo 1.000 usuários únicos (nada muda); no digital, 1.000 impressões.

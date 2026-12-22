@@ -1,0 +1,480 @@
+[
+ {
+  "nome": "89 Rock",
+  "tipo": "radio",
+  "frequencia": "102,9",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/89-rock-102-9.png"
+ },
+ {
+  "nome": "96 FM",
+  "tipo": "radio",
+  "frequencia": "96,3",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/96-fm-96-3.png"
+ },
+ {
+  "nome": "96 FM",
+  "tipo": "radio",
+  "frequencia": "96,9",
+  "pracas": [
+   "Quirinópolis, GO",
+   "Rio Verde, GO"
+  ],
+  "logo": "logos/96-fm-96-9.png"
+ },
+ {
+  "nome": "99,5 FM",
+  "tipo": "radio",
+  "frequencia": "99,5",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/99-5-fm-99-5.png"
+ },
+ {
+  "nome": "105 FM",
+  "tipo": "radio",
+  "frequencia": "105,7",
+  "pracas": [
+   "Anápolis, GO",
+   "Goiânia, GO"
+  ],
+  "logo": null
+ },
+ {
+  "nome": "Abelha",
+  "tipo": "radio",
+  "frequencia": "104,9",
+  "pracas": [
+   "Jataí, GO"
+  ],
+  "logo": null
+ },
+ {
+  "nome": "Alpha",
+  "tipo": "radio",
+  "frequencia": "102,1",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/alpha-102-1.png"
+ },
+ {
+  "nome": "Alvorada",
+  "tipo": "radio",
+  "frequencia": "93,9",
+  "pracas": [
+   "Quirinópolis, GO"
+  ],
+  "logo": "logos/alvorada-93-9.png"
+ },
+ {
+  "nome": "Band FM",
+  "tipo": "radio",
+  "frequencia": "103,3",
+  "pracas": [
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/band-fm-103-3.png"
+ },
+ {
+  "nome": "Bandeirantes",
+  "tipo": "radio",
+  "frequencia": "98,7",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/bandeirantes-98-7.png"
+ },
+ {
+  "nome": "BandNews",
+  "tipo": "radio",
+  "frequencia": "90,7",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/bandnews-90-7.png"
+ },
+ {
+  "nome": "Bons Ventos",
+  "tipo": "radio",
+  "frequencia": "107,3",
+  "pracas": [
+   "Aparecida de Goiânia, GO"
+  ],
+  "logo": "logos/bons-ventos-107-3.png"
+ },
+ {
+  "nome": "Brahma",
+  "tipo": "radio",
+  "frequencia": "95,9",
+  "pracas": [
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/brahma-95-9.png"
+ },
+ {
+  "nome": "Canadá",
+  "tipo": "radio",
+  "frequencia": "93,3",
+  "pracas": [
+   "Quirinópolis, GO"
+  ],
+  "logo": "logos/canada-93-3.png"
+ },
+ {
+  "nome": "Difusora",
+  "tipo": "radio",
+  "frequencia": "95,5",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/difusora-95-5.png"
+ },
+ {
+  "nome": "Difusora",
+  "tipo": "radio",
+  "frequencia": "99,3",
+  "pracas": [
+   "Jataí, GO"
+  ],
+  "logo": null
+ },
+ {
+  "nome": "Executiva",
+  "tipo": "radio",
+  "frequencia": "92,7",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/executiva-92-7.png"
+ },
+ {
+  "nome": "Fonte",
+  "tipo": "radio",
+  "frequencia": "92,3",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/fonte-92-3.png"
+ },
+ {
+  "nome": "Gospel",
+  "tipo": "radio",
+  "frequencia": "101,1",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": null
+ },
+ {
+  "nome": "Imprensa",
+  "tipo": "radio",
+  "frequencia": "104,9",
+  "pracas": [
+   "Anápolis, GO"
+  ],
+  "logo": "logos/imprensa-104-9.png"
+ },
+ {
+  "nome": "Interativa",
+  "tipo": "radio",
+  "frequencia": "100,7",
+  "pracas": [
+   "Jataí, GO"
+  ],
+  "logo": null
+ },
+ {
+  "nome": "Interativa",
+  "tipo": "radio",
+  "frequencia": "94,9",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/interativa-94-9.png"
+ },
+ {
+  "nome": "Jovem Pan",
+  "tipo": "radio",
+  "frequencia": "106,7",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/jovem-pan-106-7.png"
+ },
+ {
+  "nome": "Kativa",
+  "tipo": "radio",
+  "frequencia": "93,1",
+  "pracas": [
+   "Jataí, GO"
+  ],
+  "logo": "logos/kativa-93-1.png"
+ },
+ {
+  "nome": "Líder",
+  "tipo": "radio",
+  "frequencia": "95,3",
+  "pracas": [
+   "Rio Verde, GO"
+  ],
+  "logo": "logos/lider-95-3.png"
+ },
+ {
+  "nome": "Manchester",
+  "tipo": "radio",
+  "frequencia": "93,3",
+  "pracas": [
+   "Anápolis, GO"
+  ],
+  "logo": "logos/manchester-93-3.png"
+ },
+ {
+  "nome": "Massa FM",
+  "tipo": "radio",
+  "frequencia": "103,7",
+  "pracas": [
+   "Anápolis, GO"
+  ],
+  "logo": null
+ },
+ {
+  "nome": "Metropolitana",
+  "tipo": "radio",
+  "frequencia": "88,9",
+  "pracas": [
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/metropolitana-88-9.png"
+ },
+ {
+  "nome": "Mix",
+  "tipo": "radio",
+  "frequencia": "106,1",
+  "pracas": [
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/mix-106-1.png"
+ },
+ {
+  "nome": "Modão",
+  "tipo": "radio",
+  "frequencia": "92,1",
+  "pracas": [
+   "Rio Verde, GO"
+  ],
+  "logo": "logos/modao-92-1.png"
+ },
+ {
+  "nome": "Moov",
+  "tipo": "radio",
+  "frequencia": "101,7",
+  "pracas": [
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/moov-101-7.png"
+ },
+ {
+  "nome": "Morada do Sol",
+  "tipo": "radio",
+  "frequencia": "97,7",
+  "pracas": [
+   "Rio Verde, GO"
+  ],
+  "logo": "logos/morada-do-sol-97-7.png"
+ },
+ {
+  "nome": "Paz",
+  "tipo": "radio",
+  "frequencia": "89,5",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/paz-89-5.png"
+ },
+ {
+  "nome": "Positiva",
+  "tipo": "radio",
+  "frequencia": "99,1",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/positiva-99-1.png"
+ },
+ {
+  "nome": "Rio Verde",
+  "tipo": "radio",
+  "frequencia": "100,9",
+  "pracas": [
+   "Rio Verde, GO"
+  ],
+  "logo": "logos/rio-verde-100-9.png"
+ },
+ {
+  "nome": "São Francisco",
+  "tipo": "radio",
+  "frequencia": "97,7",
+  "pracas": [
+   "Anápolis, GO"
+  ],
+  "logo": "logos/sao-francisco-97-7.png"
+ },
+ {
+  "nome": "Sucesso",
+  "tipo": "radio",
+  "frequencia": "91,5",
+  "pracas": [
+   "Jataí, GO"
+  ],
+  "logo": null
+ },
+ {
+  "nome": "Sucesso",
+  "tipo": "radio",
+  "frequencia": "98,3",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/sucesso-98-3.png"
+ },
+ {
+  "nome": "Sul Goiana",
+  "tipo": "radio",
+  "frequencia": "95,1",
+  "pracas": [
+   "Quirinópolis, GO"
+  ],
+  "logo": "logos/sul-goiana-95-1.png"
+ },
+ {
+  "nome": "Terra",
+  "tipo": "radio",
+  "frequencia": "104,3",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/terra-104-3.png"
+ },
+ {
+  "nome": "Terra",
+  "tipo": "radio",
+  "frequencia": "104,9",
+  "pracas": [
+   "Jataí, GO"
+  ],
+  "logo": null
+ },
+ {
+  "nome": "Vinha",
+  "tipo": "radio",
+  "frequencia": "91,9",
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO"
+  ],
+  "logo": "logos/vinha-91-9.png"
+ },
+ {
+  "nome": "Record Goiás",
+  "tipo": "tv",
+  "frequencia": null,
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO",
+   "Jataí, GO",
+   "Rio Verde, GO"
+  ],
+  "logo": "logos/record-goias.png"
+ },
+ {
+  "nome": "TV Atual (Record News)",
+  "tipo": "tv",
+  "frequencia": null,
+  "pracas": [
+   "Aparecida de Goiânia, GO",
+   "Rio Verde, GO"
+  ],
+  "logo": "logos/tv-atual-record-news.png"
+ },
+ {
+  "nome": "TV Goiânia",
+  "tipo": "tv",
+  "frequencia": null,
+  "pracas": [
+   "Aparecida de Goiânia, GO"
+  ],
+  "logo": "logos/tv-goiania.png"
+ },
+ {
+  "nome": "TV Serra Dourada (SBT)",
+  "tipo": "tv",
+  "frequencia": null,
+  "pracas": [
+   "Anápolis, GO",
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO",
+   "Jataí, GO",
+   "Quirinópolis, GO",
+   "Rio Verde, GO"
+  ],
+  "logo": "logos/tv-serra-dourada-sbt.png"
+ },
+ {
+  "nome": "TV Sucesso (Band)",
+  "tipo": "tv",
+  "frequencia": null,
+  "pracas": [
+   "Aparecida de Goiânia, GO",
+   "Goiânia, GO",
+   "Jataí, GO",
+   "Quirinópolis, GO",
+   "Rio Verde, GO"
+  ],
+  "logo": "logos/tv-sucesso-band.png"
+ }
+]
