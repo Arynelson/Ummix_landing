@@ -35,8 +35,8 @@ npx serve prototipos/nova-home
 - **Canais sempre em ordem alfabética:** Matéria Patrocinada, Pré-roll, Rádio, Televisão.
 - **Compra mínima: 1.000 impressões por inserção** (decisão do Edy, 22/12/2026).
   - **Digital:** 1.000 impressões.
-  - **Rádio e TV:** 1.000 impressões × inserções por pessoa única. Com 66 inserções, são 66.000 impressões, ou seja, 1.000 usuários únicos.
-  - Em reais: CPM segmentado × inserções por pessoa única (no digital, só o CPM). Ex.: rádio 30", sem filtros, 66 inserções = R$ 1.980; TV = R$ 7.392.
+  - **Rádio e TV:** 1.000 impressões × inserções por pessoa única. No rádio, com 66 inserções, são 66.000 impressões, ou seja, 1.000 usuários únicos.
+  - Em reais: CPM segmentado × inserções por pessoa única (no digital, só o CPM). Ex. com a peça de 30" e só a cidade escolhida: rádio, 66 inserções × R$ 33 = R$ 2.178; TV, 35 inserções × R$ 132 = R$ 4.620.
   - Abaixo do mínimo, os campos continuam na tela e editáveis: a pessoa digita qualquer número e aparece só o aviso da compra mínima. Nunca bloquear nem apagar o que ela está digitando.
 - **Preço por CPM:**
 
@@ -45,9 +45,10 @@ npx serve prototipos/nova-home
   | Matéria Patrocinada | R$ 100 |
   | Pré-roll | R$ 133,34 (30") |
   | Rádio | R$ 30 |
-  | TV | R$ 112 |
+  | TV | R$ 120 |
 
   - Cada filtro com alguma opção marcada soma +10%.
+  - **Rádio e TV: a cidade conta como um filtro** (+10%, uma vez só, não importa quantas cidades), igual à plataforma. No digital, a cidade não muda o preço.
   - **Duração da peça:**
     - rádio e TV: 7" ×0,5 · 15" ×0,7 · 30" ×1 · 45" ×1,3 · 60" ×1,5;
     - pré-roll: também 5" ×0,4 (proposta, a confirmar).
@@ -63,7 +64,7 @@ npx serve prototipos/nova-home
 - **Contas:**
   - impressões = investimento ÷ CPM × 1.000;
   - usuários únicos = impressões ÷ inserções por pessoa única;
-  - rádio e TV começam com 66 inserções por pessoa única;
+  - o rádio começa com 66 inserções por pessoa única e a TV com 35;
   - no digital, usuários únicos = impressões.
 - **Investimento:** campo para digitar, aceita centavos, sincronizado com a barra.
 - **Campos editáveis no resultado:**
@@ -86,13 +87,15 @@ npx serve prototipos/nova-home
   - **Região da cidade** muda conforme a praça escolhida (regiões do Tableau).
   - **Cidade de nascimento** é um campo com busca entre os municípios do Brasil.
 - **Veículos:**
-  - título "Veículos com este inventário disponível";
-  - **vêm da base de pesquisa da Ummix (out/2025)**: aparecem só os citados na praça escolhida, em ordem alfabética, com a frequência embaixo do nome (separa homônimas). O campo `pracas` da lista diz em quais praças; não há sorteio nem nome genérico;
-  - aparecem 9 e o botão "Ver todos os N veículos" abre o resto; sem logo, o bloco mostra "FM" ou "TV" e o nome;
-  - em cidade fora da pesquisa, a lista não aparece e a nota diz que os veículos são definidos no plano final;
-  - **a lista mora na pasta `veiculos/`** (`lista.json` + `logos/`). Ela é gerada da planilha de veículos da Ummix: não editar à mão. Ao trocar a lista, mudar o `?v=` do `fetch`;
-  - **na versão final, o ideal é ler o cadastro de veículos da plataforma.** Ele já tem nome, cidade e logo, e a rota do logo já é aberta; falta uma rota pública, só de leitura, que devolva nome, frequência e logo dos veículos ativos por cidade (a atual, `GET /media-vehicles/region`, exige login);
-  - a nota avisa que a entrega pode ser nesses ou em outros veículos com o mesmo perfil;
+  - título "Alguns dos veículos mapeados pela Ummix";
+  - **no máximo 6, sem "ver todos" e sem separar por cidade** (decisão do Edy, 22/12/2026);
+  - embaixo, a quantidade dos demais: "+ 24 veículos com inventário disponível para a sua campanha". O número é real (campo `total` da lista), não é clicável e some quando não há outros;
+  - quem aparece já vem escolhido pela Ummix, para cada canal e combinação de cidades, no campo `vitrine` da lista. A ordem na tela é alfabética, com a frequência embaixo do nome (separa homônimas);
+  - sem logo, o bloco mostra "FM" ou "TV" e o nome;
+  - em cidade fora da pesquisa, os veículos não aparecem e a nota diz que eles são definidos no plano final;
+  - **a lista mora na pasta `veiculos/`** (`lista.json` + `logos/`), só com os veículos que aparecem. Ela é gerada pela Ummix: não editar à mão. Ao trocar a lista, mudar o `?v=` do `fetch`;
+  - **se a versão final ler da plataforma, a rota pública deve devolver só esses até 6 veículos** (nome, frequência e logo) e a quantidade dos demais, para o canal e as cidades pedidas. Não devolver a lista completa;
+  - a nota diz que os veículos são exemplos e podem não fazer parte da campanha;
   - **sem afinidade, nota ou ranking, e sem cidade**;
   - entram também as emissoras religiosas, públicas, universitárias e comunitárias. A legenda mostra "FM" ou, em frequência sem vírgula (ex.: 1.270), "AM".
 
@@ -103,7 +106,7 @@ npx serve prototipos/nova-home
 | `index.html` | A prévia completa. O CSS e o script do simulador ficam no próprio arquivo, legíveis; logos de canais e ícones, embutidos |
 | `img/` | Fotos dos prêmios (800×450) e logos das entidades (`img/logos/`) |
 | `cidades.json` | 5.571 municípios do IBGE |
-| `veiculos/lista.json` | Nome, tipo, frequência, praças e logo dos veículos |
+| `veiculos/lista.json` | Nome, tipo, frequência e logo dos veículos que aparecem, e a escolha por canal e cidades |
 | `veiculos/logos/` | Logos dos veículos (PNG até 260×120) |
 
 ## Para colocar no ar
