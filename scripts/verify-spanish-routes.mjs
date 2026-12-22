@@ -6,6 +6,7 @@ import { PARTNER_COPY } from '../src/partner-copy.js'
 import { MONETIZE_COPY } from '../src/monetize-copy.js'
 import { INVESTORS_COPY } from '../src/pages/investidores/investidores-copy.js'
 import { LABELS } from '../src/i18n-labels.js'
+import { NEWS, NEWS_PAGE_COPY } from '../src/pages/news/news-data.js'
 
 const root = resolve(process.cwd())
 const failures = []
@@ -51,6 +52,9 @@ checkCopy('CASHBACK_COPY', CASHBACK_COPY)
 checkCopy('PARTNER_COPY', PARTNER_COPY)
 checkCopy('MONETIZE_COPY', MONETIZE_COPY)
 checkCopy('INVESTORS_COPY', INVESTORS_COPY)
+checkCopy('NEWS_PAGE_COPY', NEWS_PAGE_COPY)
+// Toda notícia precisa existir nos três idiomas, com o mesmo número de parágrafos.
+NEWS.forEach((item) => checkCopy('NEWS[' + item.slug + ']', item))
 
 const localeProviderSource = readFileSync(resolve(root, 'src/LocaleProvider.jsx'), 'utf8')
 if (!/es:\s*\{\s*code:\s*['"]es['"]/.test(localeProviderSource)) {

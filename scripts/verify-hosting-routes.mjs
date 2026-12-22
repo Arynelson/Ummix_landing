@@ -21,12 +21,16 @@ const requiredRules = [
   'RewriteRule ^en/monetize/?$ /en/monetize.html [L]',
   'RewriteRule ^en/investidores/?$ /en/investidores.html [L]',
   'RewriteRule ^en/premios/?$ /en/premios.html [L]',
+  'RewriteRule ^en/noticias/?$ /en/noticias.html [L]',
+  'RewriteRule ^en/noticias/[a-z0-9-]+/?$ /en/noticias.html [L]',
   'RewriteRule ^es/?$ /es/index.html [L]',
   'RewriteRule ^es/cashback/?$ /es/cashback.html [L]',
   'RewriteRule ^es/partner/?$ /es/partner.html [L]',
   'RewriteRule ^es/monetize/?$ /es/monetize.html [L]',
   'RewriteRule ^es/investidores/?$ /es/investidores.html [L]',
   'RewriteRule ^es/premios/?$ /es/premios.html [L]',
+  'RewriteRule ^es/noticias/?$ /es/noticias.html [L]',
+  'RewriteRule ^es/noticias/[a-z0-9-]+/?$ /es/noticias.html [L]',
 ]
 
 const missingRules = requiredRules.filter((rule) => !htaccess.includes(rule))

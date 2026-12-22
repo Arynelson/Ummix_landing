@@ -222,7 +222,7 @@ export const AWARDS_PAGE_COPY = {
       moreLabel: 'More recognitions',
       fields: { state: 'State', status: 'Status', category: 'Category', organizer: 'Organizer' },
       statuses: { firstPlace: '1st place', fourthPlace: 'Top 4', winner: 'Winner', finalist: 'Finalist', bronze: 'Bronze Rooster' },
-      readNews: 'Read the story (in Portuguese)',
+      readNews: 'Read the story',
       empty: 'Not provided',
     },
     membersSection: {
@@ -264,7 +264,7 @@ export const AWARDS_PAGE_COPY = {
       moreLabel: 'Otros reconocimientos',
       fields: { state: 'Estado', status: 'Distinción', category: 'Categoría', organizer: 'Organizador' },
       statuses: { firstPlace: '1.er lugar', fourthPlace: 'Top 4', winner: 'Ganadora', finalist: 'Finalista', bronze: 'Gallo de Bronce' },
-      readNews: 'Lee la noticia (en portugués)',
+      readNews: 'Lee la noticia',
       empty: 'No informado',
     },
     membersSection: {

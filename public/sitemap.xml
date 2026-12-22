@@ -107,6 +107,48 @@
   </url>
 
   <url>
+    <loc>https://www.ummix.com.br/en/noticias</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/en/noticias/ummix-awards-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/en/noticias/desafio-de-inovacao-nib</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/en/noticias/premio-brasil-criativo-2026</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/en/noticias/galo-de-gramado</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/en/noticias/desafio-brasileiro-de-ia</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/en/noticias/premio-nacional-de-inovacao</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://www.ummix.com.br/en/investidores</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -140,6 +182,48 @@
     <loc>https://www.ummix.com.br/es/premios</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/es/noticias</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/es/noticias/ummix-awards-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/es/noticias/desafio-de-inovacao-nib</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/es/noticias/premio-brasil-criativo-2026</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/es/noticias/galo-de-gramado</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/es/noticias/desafio-brasileiro-de-ia</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ummix.com.br/es/noticias/premio-nacional-de-inovacao</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <url>

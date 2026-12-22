@@ -4,7 +4,7 @@ import { getLocalizedPath, useLocale } from '../LocaleProvider.jsx'
 import { LABELS } from '../i18n-labels.js'
 import { Button, Logo } from '../ds/components'
 
-export default function Header({ active, surface = 'overlay', portugueseOnly = false }) {
+export default function Header({ active, surface = 'overlay' }) {
   const { locale, rememberLocale } = useLocale()
   const labels = LABELS[locale]
   const [scrolled, setScrolled] = useState(false)
@@ -25,8 +25,7 @@ export default function Header({ active, surface = 'overlay', portugueseOnly = f
     },
     { href: '/monetize', active: '/monetize', label: labels.monetize },
     { href: '/premios', active: '/premios', label: labels.awards },
-    // Notícias existem só em português.
-    ...(locale === 'pt' ? [{ href: '/noticias', active: '/noticias', label: labels.news }] : []),
+    { href: '/noticias', active: '/noticias', label: labels.news },
   ]
 
   useEffect(() => {
@@ -61,7 +60,7 @@ export default function Header({ active, surface = 'overlay', portugueseOnly = f
         return (
           <a
             key={option}
-            href={portugueseOnly && option !== 'pt' ? getLocalizedPath(option, '/') : getLocalizedPath(option)}
+            href={getLocalizedPath(option)}
             aria-label={optionLabel}
             aria-current={selected ? 'page' : undefined}
             lang={option === 'pt' ? 'pt-BR' : option}
