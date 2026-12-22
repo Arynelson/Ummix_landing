@@ -94,7 +94,7 @@ npx serve prototipos/nova-home
   - **na versão final, o ideal é ler o cadastro de veículos da plataforma.** Ele já tem nome, cidade e logo, e a rota do logo já é aberta; falta uma rota pública, só de leitura, que devolva nome, frequência e logo dos veículos ativos por cidade (a atual, `GET /media-vehicles/region`, exige login);
   - a nota avisa que a entrega pode ser nesses ou em outros veículos com o mesmo perfil;
   - **sem afinidade, nota ou ranking, e sem cidade**;
-  - **TV Anhanguera, CBN e Eysecor não aparecem** no site.
+  - entram também as emissoras religiosas, públicas, universitárias e comunitárias. A legenda mostra "FM" ou, em frequência sem vírgula (ex.: 1.270), "AM".
 
 ## Arquivos
 
