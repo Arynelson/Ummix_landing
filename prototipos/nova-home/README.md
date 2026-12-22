@@ -1,6 +1,6 @@
 # Nova home: prévia para aprovação
 
-Prévia navegável da nova home do site, no design system oficial (tokens, logo, Espectro, ícones pixel). Primeira versão aprovada pelo Edy em 24/11/2026; ajustes revisados com o Edy em 21/12/2026 (tarefa #5631).
+Prévia navegável da nova home do site, no design system oficial (tokens, logo, Espectro, ícones pixel). Primeira versão aprovada pelo Edy em 24/11/2026; ajustes revisados com o Edy em 21 e 22/12/2026 (tarefa #5631).
 
 ## Como abrir
 
@@ -33,13 +33,16 @@ npx serve prototipos/nova-home
 ## Regras do simulador
 
 - **Canais sempre em ordem alfabética:** Matéria Patrocinada, Pré-roll, Rádio, Televisão.
-- **Compra mínima: 1.000 impressões, em qualquer canal** (decisão do Edy, 21/12/2026).
-  - Em reais, o mínimo é o CPM segmentado do plano. O simulador mostra esse valor e avisa quando o investimento fica abaixo.
+- **Compra mínima: 1.000 impressões por inserção** (decisão do Edy, 22/12/2026).
+  - **Digital:** 1.000 impressões.
+  - **Rádio e TV:** 1.000 impressões × inserções por pessoa única. Com 66 inserções, são 66.000 impressões, ou seja, 1.000 usuários únicos.
+  - Em reais: CPM segmentado × inserções por pessoa única (no digital, só o CPM). Ex.: rádio 30", sem filtros, 66 inserções = R$ 1.980; TV = R$ 7.392.
+  - Abaixo do mínimo, os campos continuam na tela e editáveis: a pessoa digita qualquer número e aparece só o aviso da compra mínima. Nunca bloquear nem apagar o que ela está digitando.
 - **Preço por CPM:**
 
   | Canal | CPM base |
   |---|---|
-  | Matéria Patrocinada | R$ 100 por mil visualizações |
+  | Matéria Patrocinada | R$ 100 |
   | Pré-roll | R$ 133,34 (30") |
   | Rádio | R$ 30 |
   | TV | R$ 112 |
@@ -54,7 +57,7 @@ npx serve prototipos/nova-home
     - título até 80 caracteres e subtítulo até 160.
 - **Nomes únicos na tela** (não usar sinônimos):
   - **CPM segmentado**;
-  - **Impressões segmentadas** (na Matéria Patrocinada, **Visualizações segmentadas**);
+  - **Impressões segmentadas** e **Custo por impressão**, em todos os canais (não usar "visualizações");
   - **Usuários únicos segmentados**;
   - **Inserções por pessoa única**.
 - **Contas:**
@@ -78,12 +81,15 @@ npx serve prototipos/nova-home
 - **Filtros de rádio e TV:**
   - **Origem:** os do painel do Tableau (Painel de Comunicação Rádio e TV, 21/12/2026), em 8 grupos.
   - **O que fica de fora:** "Prefiro não responder", respostas em branco e "Não sei / não respondeu".
-  - **Ordem:** alfabética, exceto onde a ordem natural faz mais sentido (idade, renda, escolaridade, faixas de valor, ciclo); "Outros" no fim.
+  - **Ordem:** grupos e filtros em ordem alfabética (Agro primeiro). As opções dentro do filtro também, exceto onde a ordem natural faz mais sentido (idade, renda, escolaridade, faixas de valor, ciclo); "Outros" no fim.
   - **Intenções** ("Pretende comprar imóvel" etc.) são um botão só, liga ou desliga, que vale "sim".
   - **Região da cidade** muda conforme a praça escolhida (regiões do Tableau).
   - **Cidade de nascimento** é um campo com busca entre os municípios do Brasil.
 - **Veículos:**
   - título "Veículos com este inventário disponível";
+  - **vêm da base de pesquisa da Ummix (out/2025)**: aparecem só os citados na praça escolhida, em ordem alfabética. O campo `p` do `veiculos.json` diz em quais praças; não há sorteio nem nome genérico;
+  - em cidade fora da pesquisa, a lista não aparece e a nota diz que os veículos são definidos no plano final;
+  - na versão final, o ideal é a lista vir da API da plataforma, já considerando os filtros, e só com os nomes;
   - a nota avisa que a entrega pode ser nesses ou em outros veículos com o mesmo perfil;
   - **sem afinidade, nota ou ranking, e sem cidade**;
   - **TV Anhanguera, CBN e Eysecor não aparecem** no site.
@@ -95,7 +101,7 @@ npx serve prototipos/nova-home
 | `index.html` | A prévia completa. O CSS e o script do simulador ficam no próprio arquivo, legíveis; logos de canais e ícones, embutidos |
 | `img/` | Fotos dos prêmios (800×450) e logos das entidades (`img/logos/`) |
 | `cidades.json` | 5.571 municípios do IBGE |
-| `veiculos.json` | Logos e nomes dos veículos de exemplo |
+| `veiculos.json` | Logos, nomes e praças dos veículos (da base de pesquisa) |
 
 ## Para colocar no ar
 
@@ -104,4 +110,4 @@ npx serve prototipos/nova-home
   - o simulador pode virar um componente próprio que lê `cidades.json` e `veiculos.json` de `public/`.
 - **Outros ajustes no site:**
   - a página `/monetize` passa a ser **"Cadastre seu veículo"**, no novo modelo; os links da home já usam esse nome e ainda apontam para `/monetize`;
-  - a regra de compra mínima de 1.000 impressões vale também na plataforma.
+  - na plataforma, a compra mínima é de 1.000 impressões por inserção: em rádio e TV continua sendo 1.000 usuários únicos (nada muda); no digital, 1.000 impressões.
