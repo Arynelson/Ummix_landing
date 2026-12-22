@@ -87,13 +87,15 @@ npx serve prototipos/nova-home
   - **Região da cidade** muda conforme a praça escolhida (regiões do Tableau).
   - **Cidade de nascimento** é um campo com busca entre os municípios do Brasil.
 - **Veículos:**
-  - título "Veículos com este inventário disponível";
-  - **vêm da base de pesquisa da Ummix (out/2025)**: aparecem só os citados na praça escolhida, em ordem alfabética, com a frequência embaixo do nome (separa homônimas). O campo `pracas` da lista diz em quais praças; não há sorteio nem nome genérico;
-  - aparecem 9 e o botão "Ver todos os N veículos" abre o resto; sem logo, o bloco mostra "FM" ou "TV" e o nome;
-  - em cidade fora da pesquisa, a lista não aparece e a nota diz que os veículos são definidos no plano final;
-  - **a lista mora na pasta `veiculos/`** (`lista.json` + `logos/`). Ela é gerada da planilha de veículos da Ummix: não editar à mão. Ao trocar a lista, mudar o `?v=` do `fetch`;
-  - **na versão final, o ideal é ler o cadastro de veículos da plataforma.** Ele já tem nome, cidade e logo, e a rota do logo já é aberta; falta uma rota pública, só de leitura, que devolva nome, frequência e logo dos veículos ativos por cidade (a atual, `GET /media-vehicles/region`, exige login);
-  - a nota avisa que a entrega pode ser nesses ou em outros veículos com o mesmo perfil;
+  - título "Alguns dos veículos mapeados pela Ummix";
+  - **no máximo 6, sem "ver todos" e sem separar por cidade** (decisão do Edy, 22/12/2026);
+  - embaixo, a quantidade dos demais: "+ 24 veículos com inventário disponível para a sua campanha". O número é real (campo `total` da lista), não é clicável e some quando não há outros;
+  - quem aparece já vem escolhido pela Ummix, para cada canal e combinação de cidades, no campo `vitrine` da lista. A ordem na tela é alfabética, com a frequência embaixo do nome (separa homônimas);
+  - sem logo, o bloco mostra "FM" ou "TV" e o nome;
+  - em cidade fora da pesquisa, os veículos não aparecem e a nota diz que eles são definidos no plano final;
+  - **a lista mora na pasta `veiculos/`** (`lista.json` + `logos/`), só com os veículos que aparecem. Ela é gerada pela Ummix: não editar à mão. Ao trocar a lista, mudar o `?v=` do `fetch`;
+  - **se a versão final ler da plataforma, a rota pública deve devolver só esses até 6 veículos** (nome, frequência e logo) e a quantidade dos demais, para o canal e as cidades pedidas. Não devolver a lista completa;
+  - a nota diz que os veículos são exemplos e podem não fazer parte da campanha;
   - **sem afinidade, nota ou ranking, e sem cidade**;
   - entram também as emissoras religiosas, públicas, universitárias e comunitárias. A legenda mostra "FM" ou, em frequência sem vírgula (ex.: 1.270), "AM".
 
@@ -104,7 +106,7 @@ npx serve prototipos/nova-home
 | `index.html` | A prévia completa. O CSS e o script do simulador ficam no próprio arquivo, legíveis; logos de canais e ícones, embutidos |
 | `img/` | Fotos dos prêmios (800×450) e logos das entidades (`img/logos/`) |
 | `cidades.json` | 5.571 municípios do IBGE |
-| `veiculos/lista.json` | Nome, tipo, frequência, praças e logo dos veículos |
+| `veiculos/lista.json` | Nome, tipo, frequência e logo dos veículos que aparecem, e a escolha por canal e cidades |
 | `veiculos/logos/` | Logos dos veículos (PNG até 260×120) |
 
 ## Para colocar no ar

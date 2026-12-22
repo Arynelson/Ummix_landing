@@ -152,7 +152,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .vt b{font:600 12px/1.2 var(--font-display);color:var(--ink-900)}
 .vt small{font:400 11px/1.2 var(--font-body);color:var(--ink-500)}
 @keyframes vin{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
-.vmore{margin-top:10px;padding:8px 0;border:0;background:none;font:600 13px var(--font-body);color:var(--ink-0);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vmais{margin:8px 0 0;padding:12px;border:1px solid var(--ink-700);border-radius:var(--radius-md);text-align:center;font-size:13.5px;color:var(--ink-200)}.vmais b{color:var(--ink-0)}.vt{grid-template-columns:minmax(0,1fr)}.vt b{max-width:100%;overflow-wrap:break-word}@media (max-width:480px){.vgrid{gap:6px}.vt{padding:10px 4px}.vt b{font-size:11px}}
 
 /* passos */
 .steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
@@ -668,7 +668,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   });
   inp.addEventListener("blur",function(){setTimeout(function(){sugg.hidden=true},120)});
   fetch("cidades.json").then(function(r){return r.json()}).then(function(d){BR=d}).catch(function(){BR=PRACAS.slice()});
-  fetch("veiculos/lista.json?v=20261222c").then(function(r){return r.json()}).then(function(d){VEIC=d;calc()}).catch(function(){});
+  fetch("veiculos/lista.json?v=20261222e").then(function(r){return r.json()}).then(function(d){VEIC=d;calc()}).catch(function(){});
 
   function selectFld(id,label,opts){
     return '<div class="fld"><label for="f-'+id+'">'+label+'</label><select id="f-'+id+'" data-f="'+id+'">'+opts.map(function(o,i){return '<option value="'+i+'">'+o+'</option>'}).join("")+'</select></div>';
@@ -741,12 +741,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     return {n:n,key:keys.join("|")};
   }
 
-  /* Só veículos citados na base de pesquisa da Ummix na praça escolhida (campo pracas do veiculos/lista.json), em ordem alfabética. */
+  /* Vitrine: no máximo 6 veículos por canal e combinação de cidades, já escolhidos no veiculos/lista.json. O resto aparece só como quantidade. */
   function vehicles(){
-    var tipo=state.fmt==="tv"?"tv":state.fmt==="radio"?"radio":state.fmt==="materia"?null:($("f-tipo")&&$("f-tipo").value==="1"?"tv":"radio");
-    return VEIC.filter(function(v){
-      return (!tipo||v.tipo===tipo)&&(v.pracas||[]).some(function(p){return state.cities.indexOf(p)>=0||state.cities.indexOf("Goiás (estado inteiro)")>=0});
-    }).sort(function(a,b){return a.nome.localeCompare(b.nome,"pt-BR",{numeric:true})||(parseFloat(a.frequencia)||0)-(parseFloat(b.frequencia)||0)});
+    var canal=state.fmt==="preroll"?($("f-tipo")&&$("f-tipo").value==="1"?"tv":"radio"):state.fmt,go=state.cities.indexOf("Goiás (estado inteiro)")>=0;
+    var k=(VEIC.pracas||[]).map(function(p,i){return go||state.cities.indexOf(p)>=0?i:""}).join("");
+    var vs=(((VEIC.vitrine||{})[canal]||{})[k]||[]).map(function(i){return VEIC.veiculos[i]});
+    vs.mais=vs.length?VEIC.total[canal][k]-vs.length:0;return vs;
   }
 
   function calc(){
@@ -788,11 +788,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     html+='<div class="byc"><table><thead><tr><th>Cidade</th><th>Investimento</th><th>'+impL+'</th><th>Usuários únicos segmentados</th></tr></thead><tbody>';
     cs.forEach(function(){html+='<tr><td></td><td>'+brl(per,per%1?2:0)+'</td><td>'+num(imp/cs.length)+'</td><td>'+num(pessoas/cs.length)+'</td></tr>'});
     html+='</tbody></table></div>';
-    var vs=vehicles(),shown=state.vall?vs:vs.slice(0,9);
+    var vs=vehicles();
     if(vs.length){
-      html+='<div class="veic"><h4>Veículos com este inventário disponível</h4><div class="vgrid">';
-      shown.forEach(function(){html+='<div class="vt"></div>'});
-      html+='</div>'+(vs.length>9?'<button type="button" class="vmore" id="vall" aria-expanded="'+!!state.vall+'">'+(state.vall?'Mostrar menos':'Ver todos os '+vs.length+' veículos')+'</button>':'')+'</div>';
+      html+='<div class="veic"><h4>Alguns dos veículos mapeados pela Ummix</h4><div class="vgrid">';
+      vs.forEach(function(){html+='<div class="vt"></div>'});
+      html+='</div>'+(vs.mais?'<p class="vmais"><b>+ '+num(vs.mais)+(vs.mais>1?' veículos':' veículo')+'</b> com inventário disponível para a sua campanha</p>':'')+'</div>';
     }
     var ae=document.activeElement,ak=ae&&ae.dataset?ae.dataset.k:null,av=ak?ae.value:null,s0=ak?ae.selectionStart:0,s1=ak?ae.selectionEnd:0;
     $("outBody").innerHTML=html;$("outBody").insertAdjacentHTML("afterbegin",'<p class="edhint">Os números em destaque podem ser editados.</p>');
@@ -801,14 +801,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     $("mbCpm").textContent=brl(cpm,2);$("mbImp").textContent=num(imp);$("mbPes").textContent=state.fmt==="materia"?num(imp):num(pessoas);$("mbPesL").textContent="Usuários únicos segmentados";$("mbImpL").textContent=impL;$("mbInv").textContent=brl(verba,verba%1?2:0);
     var rows=$("outBody").querySelectorAll("tbody td:first-child");cs.forEach(function(x,i){rows[i].textContent=x+(x==="São Paulo, SP"&&c.praca?" (em abertura)":"")});
     var tiles=$("outBody").querySelectorAll(".vt");
-    shown.forEach(function(v,i){
+    vs.forEach(function(v,i){
       var t=tiles[i];
       if(v.logo){var im=document.createElement("img");im.src="veiculos/"+v.logo;im.alt="";im.loading="lazy";t.appendChild(im)}else{var p=document.createElement("div");p.className="ph";p.textContent=v.tipo==="tv"?"TV":v.tipo==="radio"?"FM":"Portal";t.appendChild(p)}
       var b=document.createElement("b");b.textContent=v.nome;t.appendChild(b);
       if(v.frequencia&&v.nome.indexOf(v.frequencia)<0){var s=document.createElement("small");s.textContent=v.frequencia+(v.frequencia.indexOf(",")>0?" FM":" AM");t.appendChild(s)}
     });
-    if($("vall"))$("vall").onclick=function(){state.vall=!state.vall;calc();$("vall").focus({preventScroll:true})};
-    $("outNote").textContent=(vs.length?"Os veículos acima vêm do mapeamento de dados da Ummix nas cidades escolhidas, mas não são necessariamente os que vão veicular: a Ummix pode entregar a campanha neles ou em outros veículos com o mesmo perfil. ":"Os veículos desta campanha são definidos no plano final. ")+"Os números são estimativas; o plano final é confirmado na plataforma.";
+    $("outNote").textContent=(vs.length?"A Ummix "+(state.fmt==="materia"?"escolhe os portais":state.fmt==="preroll"?"combina veículos e horários":"combina veículos, horários e frequência")+" de acordo com o público da campanha. Os veículos acima são exemplos e podem não fazer parte da sua campanha. ":"Os veículos desta campanha são definidos no plano final. ")+"Os números são estimativas; o plano final é confirmado na plataforma.";
   }
   var mb=$("mbar"),simSec=$("simulador");
   if("IntersectionObserver" in window){new IntersectionObserver(function(es){mb.classList.toggle("on",es[0].isIntersecting)},{threshold:.05}).observe(simSec)}
