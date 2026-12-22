@@ -35,8 +35,8 @@ npx serve prototipos/nova-home
 - **Canais sempre em ordem alfabética:** Matéria Patrocinada, Pré-roll, Rádio, Televisão.
 - **Compra mínima: 1.000 impressões por inserção** (decisão do Edy, 22/12/2026).
   - **Digital:** 1.000 impressões.
-  - **Rádio e TV:** 1.000 impressões × inserções por pessoa única. Com 66 inserções, são 66.000 impressões, ou seja, 1.000 usuários únicos.
-  - Em reais: CPM segmentado × inserções por pessoa única (no digital, só o CPM). Ex.: rádio 30", sem filtros, 66 inserções = R$ 1.980; TV = R$ 7.392.
+  - **Rádio e TV:** 1.000 impressões × inserções por pessoa única. No rádio, com 66 inserções, são 66.000 impressões, ou seja, 1.000 usuários únicos.
+  - Em reais: CPM segmentado × inserções por pessoa única (no digital, só o CPM). Ex. com a peça de 30" e só a cidade escolhida: rádio, 66 inserções × R$ 33 = R$ 2.178; TV, 35 inserções × R$ 132 = R$ 4.620.
   - Abaixo do mínimo, os campos continuam na tela e editáveis: a pessoa digita qualquer número e aparece só o aviso da compra mínima. Nunca bloquear nem apagar o que ela está digitando.
 - **Preço por CPM:**
 
@@ -45,9 +45,10 @@ npx serve prototipos/nova-home
   | Matéria Patrocinada | R$ 100 |
   | Pré-roll | R$ 133,34 (30") |
   | Rádio | R$ 30 |
-  | TV | R$ 112 |
+  | TV | R$ 120 |
 
   - Cada filtro com alguma opção marcada soma +10%.
+  - **Rádio e TV: a cidade conta como um filtro** (+10%, uma vez só, não importa quantas cidades), igual à plataforma. No digital, a cidade não muda o preço.
   - **Duração da peça:**
     - rádio e TV: 7" ×0,5 · 15" ×0,7 · 30" ×1 · 45" ×1,3 · 60" ×1,5;
     - pré-roll: também 5" ×0,4 (proposta, a confirmar).
@@ -63,7 +64,7 @@ npx serve prototipos/nova-home
 - **Contas:**
   - impressões = investimento ÷ CPM × 1.000;
   - usuários únicos = impressões ÷ inserções por pessoa única;
-  - rádio e TV começam com 66 inserções por pessoa única;
+  - o rádio começa com 66 inserções por pessoa única e a TV com 35;
   - no digital, usuários únicos = impressões.
 - **Investimento:** campo para digitar, aceita centavos, sincronizado com a barra.
 - **Campos editáveis no resultado:**
