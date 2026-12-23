@@ -64,12 +64,13 @@ function CaseGuide() {
 function CaseCategory({ category, status, contestants, apiUrl, onAction }) {
   return (
     <>
+      {contestants.length === 0 ? <p className="aw-callout"><b>{CATEGORY.caseWaiting}</b></p> : null}
       <Gate {...CATEGORY.caseGate} action="case" onAction={onAction} />
       <p className="aw-callout"><RichText>{CATEGORY.caseWindow}</RichText></p>
       <CaseGuide />
       {contestants.length > 0
         ? <ContestantCards status={status} contestants={contestants} apiUrl={apiUrl} categoryName={category.name} />
-        : <p className="aw-callout">{CATEGORY.caseWaiting}</p>}
+        : null}
     </>
   )
 }

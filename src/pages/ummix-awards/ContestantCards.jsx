@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { CATEGORY } from './awards-content.js'
+import CompanyLogo from './CompanyLogo.jsx'
 import { cityLabel, fileUrl, initials } from './contestants.js'
+import { companyLogos } from './logos.js'
 
 function Photo({ url, name, person }) {
   const [failed, setFailed] = useState(false)
@@ -25,19 +27,25 @@ function Media({ url, type, description }) {
 }
 
 function ContestantCard({ contestant, apiUrl, person }) {
+  // A person keeps the photo (or initials) and shows where they work; a piece shows the logo of its company.
   const { displayName, roleTitle, companyName, title, durationSeconds, cities, photoUrl, mediaUrl, mediaType } = contestant
   const role = [roleTitle, companyName === displayName ? null : companyName].filter(Boolean).join(' · ')
   const piece = [title, durationSeconds ? `${durationSeconds} ${CATEGORY.seconds}` : null].filter(Boolean).join(' · ')
+  const photo = fileUrl(apiUrl, photoUrl)
+  const logos = companyLogos(companyName ?? displayName)
 
   return (
     <li data-contestant>
       <div className="aw-contestant">
-        <Photo url={fileUrl(apiUrl, photoUrl)} name={displayName} person={person} />
+        {person || photo
+          ? <Photo url={photo} name={displayName} person={person} />
+          : <CompanyLogo logo={logos[0]} fallback={<Photo name={displayName} />} />}
         <div>
           <b>{displayName}</b>
           {role ? <span>{role}</span> : null}
           {piece ? <span>{piece}</span> : null}
           {cities?.length > 0 ? <span>{cities.map(cityLabel).join(', ')}</span> : null}
+          {person && logos.length > 0 ? <div className="aw-company-logos">{logos.map((logo) => <CompanyLogo key={logo.name} logo={logo} />)}</div> : null}
         </div>
       </div>
       <Media url={fileUrl(apiUrl, mediaUrl)} type={mediaType} description={[displayName, title].filter(Boolean).join(', ')} />

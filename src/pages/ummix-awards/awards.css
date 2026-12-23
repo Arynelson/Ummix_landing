@@ -1277,33 +1277,84 @@
 }
 
 .aw-winner .aw-together {
+  align-items: center;
   border-top: 1px solid var(--aw-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
   padding-top: 10px;
   width: 100%;
 }
 
-.aw-winner .aw-logo {
-  background: #fff;
+.aw-logo {
+  background: #fff; /* ds-allow: hex */
   border: 1px solid var(--aw-line-strong);
-  border-radius: 10px;
+  border-radius: 8px;
   display: grid;
+  flex: none;
+  height: 56px;
+  min-width: 56px;
+  padding: 6px;
+  place-items: center;
+}
+
+.aw-logo img {
+  height: 42px;
+  max-width: 92px;
+  object-fit: contain;
+}
+
+.aw-logo-dark {
+  background: var(--ink-900);
+  border-color: var(--ink-900);
+}
+
+.aw-company-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.aw-company-logos .aw-logo {
+  border-radius: 6px;
+  display: grid;
+  height: 36px;
+  margin-top: 0;
+  min-width: 0;
+  padding: 3px 6px;
+}
+
+.aw-company-logos .aw-logo img {
+  height: 28px;
+  max-width: 96px;
+}
+
+.aw-winner > .aw-logo {
+  border-radius: 10px;
   font: 700 18px/1 var(--font-display);
   height: 72px;
   max-width: 100%;
   min-width: 72px;
   padding: 8px;
-  place-items: center;
 }
 
-.aw-winner .aw-logo-dark {
-  background: var(--ink-900);
-  border-color: var(--ink-900);
-}
-
-.aw-logo img {
+.aw-winner > .aw-logo img {
   height: 54px;
   max-width: 134px;
-  object-fit: contain;
+}
+
+.aw-together .aw-logo {
+  border-radius: 5px;
+  height: 28px;
+  min-width: 0;
+  padding: 2px 5px;
+}
+
+.aw-together .aw-logo img {
+  height: 22px;
+  max-width: 76px;
 }
 
 .aw-step {
@@ -1358,6 +1409,10 @@
   .aw-podium .aw-gold .aw-winner {
     border: 2px solid var(--aw-gold);
     border-right: 0;
+  }
+
+  .aw-winner .aw-together {
+    justify-content: flex-start;
   }
 
   .aw-step {

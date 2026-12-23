@@ -1,4 +1,4 @@
-// The 26 categories of the Ummix Awards 2027 (spec 035, RF-01): texts of the award site approved by Edy (22/12/2026).
+// Categories of the Ummix Awards 2027 (spec 035, RF-01): texts of the award site approved by Edy (22/12/2026).
 // Results by data never live here: they come from a file uploaded on January 1st (results.js, D-31).
 // `**text**` is shown in bold (RichText.jsx).
 
@@ -23,7 +23,7 @@ export const DECISIONS = {
 }
 
 // Audiences in alphabetical order, and categories in alphabetical order inside each one (Edy, 18/12/2026).
-export const CATEGORIES = [
+export const ALL_CATEGORIES = [
   {
     slug: 'agencia-com-melhor-estrategia-de-midia',
     audience: 'Agência',
@@ -310,6 +310,12 @@ export const CATEGORIES = [
     ],
   },
 ]
+
+// The music categories are off the page until their data is ready (Edy, 23/12/2026). The regulation keeps the 26.
+// To bring them back: true here, and their results in the file read by results.js. Counts and texts follow.
+export const SHOW_MUSIC = false
+
+export const CATEGORIES = ALL_CATEGORIES.filter(({ national }) => SHOW_MUSIC || !national)
 
 export const findCategory = (slug) => CATEGORIES.find((category) => category.slug === slug)
 

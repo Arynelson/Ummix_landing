@@ -3,13 +3,14 @@ import { describe, it } from 'node:test'
 
 import { buildPlatformLinks } from '../src/pages/ummix-awards/links.js'
 import { cityLabel, fileUrl, groupContestants, initials } from '../src/pages/ummix-awards/contestants.js'
-import { CALENDAR, DELIVERY, HOME, REGULATION } from '../src/pages/ummix-awards/awards-content.js'
+import * as content from '../src/pages/ummix-awards/awards-content.js'
 import { stepStatus, todayInBrasilia } from '../src/pages/ummix-awards/calendar.js'
-import { CATEGORIES } from '../src/pages/ummix-awards/categories.js'
+import { ALL_CATEGORIES, CATEGORIES } from '../src/pages/ummix-awards/categories.js'
 import { heroSpectrum, heroTrophy } from '../src/pages/ummix-awards/hero-art.js'
 import { loadResults, parseResults } from '../src/pages/ummix-awards/results.js'
 import { parseRoute } from '../src/pages/ummix-awards/routes.js'
 
+const { CALENDAR, DELIVERY, HOME, REGULATION } = content
 const APP_URL = 'https://app.ummix.com.br'
 const API_URL = 'https://app.ummix.com.br/api'
 
@@ -155,6 +156,7 @@ describe('parseRoute', () => {
 
   it('falls back on unknown or malformed addresses', () => {
     assert.deepEqual(parseRoute('#categoria-nao-existe'), { view: 'categories' })
+    assert.deepEqual(parseRoute('#categoria-musica-do-ano-no-radio'), { view: 'categories' })
     for (const hash of ['#', '#outro', '#%E0%A4%A', '#reg-9']) assert.deepEqual(parseRoute(hash), { view: 'home' })
   })
 })
@@ -189,7 +191,7 @@ describe('results file (spec 035, D-31)', () => {
     version: 1,
     categories: {
       'radio-do-ano': { note: 'Nota de teste', levels: { goias: [place('Rádio A'), place('Rádio B')], jatai: [place('Rádio C')] } },
-      'musica-do-ano-no-radio': { pending: 'Em apuração.' },
+      'tv-do-ano': { pending: 'Em apuração.' },
     },
   }
   const answer = (body, { status = 200 } = {}) => async () => ({ ok: status < 400, status, text: async () => (typeof body === 'string' ? body : JSON.stringify(body)) })
@@ -216,7 +218,7 @@ describe('results file (spec 035, D-31)', () => {
     const results = await loadResults('/', { fetchImpl: answer(file) })
     assert.deepEqual(results['radio-do-ano'].levels.goias.map(({ name }) => name), ['Rádio A', 'Rádio B'])
     assert.equal(results['radio-do-ano'].note, 'Nota de teste')
-    assert.equal(results['musica-do-ano-no-radio'].pending, 'Em apuração.')
+    assert.equal(results['tv-do-ano'].pending, 'Em apuração.')
   })
 
   it('never shows a place in the categories without ranking, nor more than three places', () => {
@@ -227,33 +229,51 @@ describe('results file (spec 035, D-31)', () => {
         'partner-com-melhor-estrategia-de-midia': { levels: { goias: four } },
         'melhor-atendimento-ummix-ads': { levels: { goias: four } },
         'melhor-vt': { levels: { goias: four } },
+        'musica-do-ano-no-radio': { levels: { goias: four } },
         'nao-existe': { levels: { goias: four } },
         'tv-do-ano': { levels: { goias: four, marte: four, jatai: [] } },
       },
-    }, '/')
+    })
     assert.deepEqual(Object.keys(results), ['tv-do-ano'])
     assert.deepEqual(Object.keys(results['tv-do-ano'].levels), ['goias'])
     assert.equal(results['tv-do-ano'].levels.goias.length, 3)
   })
 
-  it('accepts only logos from its own folder', () => {
+  it('reads who worked with the winner', () => {
     const [first, second] = parseResults({
       version: 1,
-      categories: { 'tv-do-ano': { levels: { goias: [{ name: 'A', logo: 'logo-a.png' }, { name: 'B', logo: '../../x.png' }] } } },
-    }, '/')['tv-do-ano'].levels.goias
-    assert.equal(first.logo, '/awards-resultados-2027/logos/logo-a.png')
-    assert.equal(second.logo, null)
+      categories: { 'anunciante-presenca': { levels: { goias: [{ name: 'A', detail: 'Jataí', agency: 'Agência A', partner: 'Partner A' }, { name: 'B' }] } } },
+    })['anunciante-presenca'].levels.goias
+    assert.deepEqual(first, { name: 'A', detail: 'Jataí', agency: 'Agência A', partner: 'Partner A' })
+    assert.deepEqual(second, { name: 'B', detail: null, agency: null, partner: null })
   })
 })
 
-describe('the 26 categories', () => {
+describe('categories of the page', () => {
   const by = (decision) => CATEGORIES.filter((category) => category.decision === decision)
 
-  it('splits into 16 by data, 8 by vote and 2 mixed', () => {
-    assert.equal(CATEGORIES.length, 26)
-    assert.equal(new Set(CATEGORIES.map(({ slug }) => slug)).size, 26)
-    assert.deepEqual([by('data').length, by('vote').length, by('mixed').length], [16, 8, 2])
+  // The 5 music categories are off the page for now (Edy, 23/12/2026): SHOW_MUSIC in categories.js.
+  it('has 21 categories: 11 by data, 8 by vote and 2 mixed', () => {
+    assert.equal(CATEGORIES.length, 21)
+    assert.deepEqual([by('data').length, by('vote').length, by('mixed').length], [11, 8, 2])
     assert.deepEqual(CATEGORIES.filter(({ submitsCase }) => submitsCase).map(({ slug }) => slug), ['campanha-do-ano'])
+  })
+
+  it('keeps the 26 categories of the regulation', () => {
+    assert.equal(new Set(ALL_CATEGORIES.map(({ slug }) => slug)).size, 26)
+    assert.equal(ALL_CATEGORIES.filter(({ audience }) => audience === 'Música').length, 5)
+  })
+
+  it('talks about 21 categories and never about music, except in the regulation', () => {
+    const texts = JSON.stringify({ ...content, REGULATION: null })
+    assert.doesNotMatch(texts, /m[úu]sic|artista|São Paulo/i)
+    assert.doesNotMatch(texts, /26 categorias|dezesseis/i)
+    assert.equal(content.ACTIONS.seeCategories, 'Ver as 21 categorias')
+    assert.equal(content.CATEGORY_LIST.title, 'As 21 categorias')
+    assert.match(content.CATEGORY_LIST.text, /^Onze são apuradas/)
+    assert.deepEqual(HOME.competitors.cards.map(({ count }) => count), ['11', '7', '2', '1'])
+    assert.ok(content.FACTS.some(({ value, label }) => value === '21' && label.startsWith('categorias')))
+    assert.match(JSON.stringify(REGULATION), /São 26 categorias\. Dezesseis/)
   })
 
   it('uses the slugs of the platform in the vote categories (spec 035, section 6)', () => {

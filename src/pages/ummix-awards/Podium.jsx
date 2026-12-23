@@ -1,18 +1,13 @@
-import { useState } from 'react'
 import { RESULTS } from './awards-content.js'
+import CompanyLogo from './CompanyLogo.jsx'
 import { initials } from './contestants.js'
+import { companyLogos } from './logos.js'
 
 const MEDAL_KEYS = ['gold', 'silver', 'bronze']
 
-function CompanyLogo({ company }) {
-  const [failed, setFailed] = useState(false)
-  if (!company.logo || failed) return <span className="aw-logo" aria-hidden="true">{initials(company.name)}</span>
-  // The name is written next to the logo.
-  return <span className={`aw-logo ${company.logoOnDark ? 'aw-logo-dark' : ''}`}><img src={company.logo} alt="" onError={() => setFailed(true)} /></span>
-}
-
 function Together({ label, company }) {
-  return company ? <span className="aw-together">{label}: {company.name}</span> : null
+  if (!company) return null
+  return <span className="aw-together">{label} <CompanyLogo logo={companyLogos(company)[0]} alt={company} fallback={company} /></span>
 }
 
 function Cup() {
@@ -33,7 +28,7 @@ export default function Podium({ winners, showDetail }) {
         <li key={winner.name} className={`aw-${MEDAL_KEYS[index]}`} data-place={index + 1} data-name={winner.name}>
           <div className="aw-winner">
             {index === 0 ? <span className="aw-winner-trophy">{RESULTS.trophy}</span> : null}
-            <CompanyLogo company={winner} />
+            <CompanyLogo logo={companyLogos(winner.name)[0]} fallback={<span className="aw-logo" aria-hidden="true">{initials(winner.name)}</span>} />
             <b>{winner.name}</b>
             {showDetail && winner.detail ? <span>{winner.detail}</span> : null}
             <Together label={RESULTS.agency} company={winner.agency} />

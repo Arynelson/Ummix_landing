@@ -135,6 +135,57 @@ describe('ContestantCards', () => {
     const html = render(await load('ContestantCards.jsx'), { status: 'ready', contestants, apiUrl: API_URL, categoryName: 'Melhor Spot de Rádio' })
     assert.equal(count(html, /<li data-contestant/g), 50)
   })
+
+  it('shows the logo of the company on its pieces, or the initials without a logo', async () => {
+    const ContestantCards = await load('ContestantCards.jsx')
+    const card = (props) => render(ContestantCards, { status: 'ready', apiUrl: API_URL, categoryName: 'Melhor Spot de Rádio', contestants: [{ ...contestant, ...props }] })
+    assert.match(card({ displayName: 'Leinertex', companyName: 'Leinertex' }), /<img[^>]*src="[^"]*logos\/leinertex\.png/)
+    const without = card({ displayName: 'Barbosa Automóveis', companyName: 'Barbosa Automóveis' })
+    assert.doesNotMatch(without, /<img/)
+    assert.match(without, />BA</)
+  })
+
+  it('keeps the photo or the initials of a professional, with the logo of the company', async () => {
+    const ContestantCards = await load('ContestantCards.jsx')
+    const card = (props) => render(ContestantCards, { status: 'ready', apiUrl: API_URL, categoryName: 'Profissional', person: true, contestants: [{ ...contestant, displayName: 'Ana Lima', ...props }] })
+    const photo = card({ companyName: 'BandNews 90,7 FM', photoUrl: '/awards/2027/public/files/a/photo' })
+    assert.match(photo, /files\/a\/photo/)
+    assert.match(photo, /logos\/bandnews-90-7-fm\.png/)
+    const two = card({ companyName: '89 Rock 102,9 FM e Alpha 102,1 FM' })
+    assert.match(two, />AL</)
+    assert.match(two, /logos\/89-rock-102-9-fm\.png[\s\S]*logos\/alpha-102-1-fm\.png/)
+    assert.doesNotMatch(card({ companyName: 'Cia da Criação' }), /<img/)
+  })
+})
+
+describe('companyLogos', () => {
+  const files = async (name) => (await vite.ssrLoadModule('/src/pages/ummix-awards/logos.js')).companyLogos(name).map(({ url }) => url.match(/logos\/([^?]+)/)[1])
+
+  it('finds the 58 logos of the award file by the name of the company', async () => {
+    const all = Object.keys((await vite.ssrLoadModule('/src/pages/ummix-awards/logos.js')).LOGOS)
+    assert.equal(all.length, 58)
+    assert.deepEqual(await files('Fecomércio GO'), ['fecomercio-go.png'])
+    assert.deepEqual(await files('Pignatti e Lobo'), ['pignatti-e-lobo.png'])
+    assert.deepEqual(await files('OP!S Publicidade'), ['op-s-publicidade.svg'])
+  })
+
+  it('does not mix stations with similar names', async () => {
+    assert.deepEqual(await files('96 FM 96,3 FM'), ['96-fm-96-3-fm.png'])
+    assert.deepEqual(await files('96 FM 96,9 FM'), ['96-fm-96-9-fm.png'])
+    assert.deepEqual(await files('96 FM'), [])
+  })
+
+  it('knows the other names used in the contestants list, as in the award file', async () => {
+    assert.deepEqual(await files('B300'), ['b300-converte.png'])
+    assert.deepEqual(await files('DPG / Central Brasil'), ['dpg-desigual.png'])
+    assert.deepEqual(await files('Pede o Menu Gastronomia Mobile Brasil'), ['pede-o-menu.png'])
+    assert.deepEqual(await files('Senac'), ['senac-goias.svg'])
+    assert.deepEqual(await files('Terra Forte Controle de Pragas'), ['terra-forte.png'])
+  })
+
+  it('shows no logo when any part of the name is unknown', async () => {
+    for (const name of ['RF Comunicação', 'Alpha 102,1 FM e Rádio Nova', '', null]) assert.deepEqual(await files(name), [])
+  })
 })
 
 describe('CategoryView', () => {
@@ -169,8 +220,17 @@ describe('CategoryView', () => {
     assert.deepEqual(names(await show('radio-do-ano', { results: ready({ 'radio-do-ano': radio }), level: 'anapolis' })).length, 3)
   })
 
+  it('shows the logos in the podium, or the initials without a logo', async () => {
+    const levels = { goias: [{ name: 'BINC Inteligência Construtiva', agency: 'DPA Comunica' }, { name: 'GWM Navesa', agency: 'Agência sem logo' }] }
+    const html = await show('anunciante-presenca', { results: ready({ 'anunciante-presenca': { levels } }) })
+    assert.match(html, />BC</)
+    assert.match(html, /logos\/dpa-comunica\.png[^>]*alt="DPA Comunica"/)
+    assert.match(html, /logos\/gwm-navesa\.png/)
+    assert.match(html, /Agência sem logo/)
+  })
+
   it('shows the pending text of a category still being calculated', async () => {
-    const html = await show('musica-do-ano-no-radio', { results: ready({ 'musica-do-ano-no-radio': { pending: 'Em apuração: teste.' } }) })
+    const html = await show('tv-do-ano', { results: ready({ 'tv-do-ano': { pending: 'Em apuração: teste.' } }) })
     assert.match(html, /Em apuração: teste\./)
     assert.match(await show('tv-do-ano', { results: ready({}) }), /Em apuração/)
   })
@@ -197,11 +257,18 @@ describe('CategoryView', () => {
     assert.doesNotMatch(city, /Peça C/)
   })
 
-  it('invites to submit a case before the cases of the year arrive', async () => {
+  it('says there are no cases yet, and still takes submissions', async () => {
     const html = await show('campanha-do-ano')
+    assert.match(html, />Aguardando a inscrição de cases\. Ainda não há cases disponíveis para votação\.</)
     assert.match(html, /<button[^>]*data-awards-trigger="case"[^>]*>Inscrever case</)
-    assert.match(html, /Aguardando inscrições/)
     assert.doesNotMatch(html, /data-awards-trigger="vote"/)
+  })
+
+  it('lists the approved cases as soon as the API has them', async () => {
+    const html = await show('campanha-do-ano', { contestants: [{ id: 'a', displayName: 'Leinertex', companyName: 'Leinertex', title: 'Case de teste', cities: ['goiania'] }] })
+    assert.equal(count(html, /<li data-contestant/g), 1)
+    assert.doesNotMatch(html, /Aguardando a inscrição/)
+    assert.match(html, /data-awards-trigger="case"/)
   })
 })
 
@@ -235,9 +302,11 @@ describe('AwardsLanding', () => {
     }
   })
 
-  it('lists the 26 categories and links to each one', async () => {
+  it('lists the categories and links to each one, without the music filter', async () => {
     const html = await page('#categorias')
     for (const { slug } of CATEGORIES) assert.ok(html.includes(`href="#categoria-${slug}"`), slug)
+    assert.equal(count(html, /href="#categoria-/g), 21)
+    assert.doesNotMatch(html, /Música/)
   })
 
   it('has the regulation index pointing to its sections', async () => {

@@ -2,7 +2,10 @@
 // with "site do prêmio" as "página do prêmio" and the voting on the Ummix Ads platform.
 // Contestants come from the API (contestants.js) and results from a file uploaded on January 1st (results.js).
 // `**text**` is shown in bold (RichText.jsx).
-import { CATEGORIES, DECISIONS } from './categories.js'
+import { ALL_CATEGORIES, CATEGORIES, DECISIONS, SHOW_MUSIC } from './categories.js'
+
+const TOTAL = CATEGORIES.length
+const TOTAL_BY_DATA = CATEGORIES.filter(({ decision }) => decision === 'data').length
 
 export const NAVIGATION = [
   { href: '#inicio', label: 'Início', view: 'home' },
@@ -15,7 +18,7 @@ export const ACTIONS = {
   submitCase: 'Inscrever case',
   submitCaseLink: 'Inscrever case →',
   login: 'Entrar',
-  seeCategories: 'Ver as 26 categorias',
+  seeCategories: `Ver as ${TOTAL} categorias`,
   readRegulation: 'Ler o regulamento',
   contact: 'Fale com a organização',
   pageNavigation: 'Seções',
@@ -40,7 +43,7 @@ export const PLATFORM_NOTICE = {
 
 export const HERO = {
   title: 'Ummix Awards 2027',
-  lead: 'O prêmio de quem fez o rádio e a TV darem resultado em 2026: anunciantes, agências, partners, instituições, emissoras, profissionais e artistas.',
+  lead: `O prêmio de quem fez o rádio e a TV darem resultado em 2026: anunciantes, agências, partners, instituições, emissoras${SHOW_MUSIC ? ', profissionais e artistas' : ' e profissionais'}.`,
   event: 'Evento de premiação em 10 de março de 2027, data dos 2 anos da Ummix Ads',
   prize: { value: 'R$ 60 mil', text: 'de potencial em cashback para os vencedores em 2027' },
 }
@@ -53,16 +56,16 @@ export const FACTS = [
   { value: '33', label: 'emissoras de rádio e TV concorrendo' },
   { value: '61', label: 'profissionais concorrendo: de veículo, de mídia, de marketing, gestores e empresários' },
   { value: '54', label: 'spots e VTs concorrendo' },
-  { value: '26', label: 'categorias, com vencedores por cidade e no estado' },
+  { value: String(TOTAL), label: 'categorias, com vencedores por cidade e no estado' },
   { value: 'R$ 60', unit: 'mil', label: 'de potencial em cashback para os vencedores em 2027' },
 ]
 
 export const HOME = {
   competitors: {
     title: 'Quem concorre',
-    text: 'Concorrem as empresas, as peças, os veículos e os profissionais que estão nos contratos de 2026 e as músicas tocadas nas rádios das praças. Nas categorias por dados, o resultado sai em 1º de janeiro, com 1º, 2º e 3º lugar; nas por votação, aparecem todos os concorrentes.',
+    text: `Concorrem as empresas, as peças, os veículos e os profissionais que estão nos contratos de 2026${SHOW_MUSIC ? ' e as músicas tocadas nas rádios das praças' : ''}. Nas categorias por dados, o resultado sai em 1º de janeiro, com 1º, 2º e 3º lugar; nas por votação, aparecem todos os concorrentes.`,
     cards: [
-      { count: '16', unit: 'categorias', title: 'Por dados', text: 'Apuradas com os indicadores da plataforma e da auditoria de veiculação. O resultado entra na página em 1º de janeiro, com 1º, 2º e 3º lugar em cada cidade e no estado.', link: 'Ver os resultados →', highlight: true },
+      { count: String(TOTAL_BY_DATA), unit: 'categorias', title: 'Por dados', text: 'Apuradas com os indicadores da plataforma e da auditoria de veiculação. O resultado entra na página em 1º de janeiro, com 1º, 2º e 3º lugar em cada cidade e no estado.', link: 'Ver os resultados →', highlight: true },
       { count: '7', unit: 'categorias', title: 'Por votação', text: 'Todos os spots, VTs e profissionais dos contratos de 2026 concorrem. Os usuários da Ummix Ads e o júri convidado votam de 1º de janeiro a 28 de fevereiro.', link: 'Ver as categorias →' },
       { count: '2', unit: 'categorias', title: 'Por dados e voto dos clientes', text: 'Partner com Melhor Estratégia de Mídia e Melhor Atendimento Ummix Ads: metade da nota vem dos dados da plataforma e metade do voto de quem anunciou com cada concorrente em 2026.', link: 'Ver as categorias →' },
       { count: '1', unit: 'categoria', title: 'Por inscrição de case', text: 'Campanha do Ano: o anunciante inscreve um case ligado a um contrato da plataforma. Os cases que cumprirem os requisitos mínimos vão para a votação. O 1º, o 2º e o 3º lugar são anunciados em 3 de março e premiados no evento de 10 de março.', submitsCase: true },
@@ -70,12 +73,17 @@ export const HOME = {
   },
   levels: {
     title: 'Vencedores em cada cidade e em cada estado',
-    text: 'Cada praça tem seus vencedores, mesmo com poucos concorrentes. O nível estadual escolhe o destaque de cada estado. Na música, que inclui São Paulo, há também um campeão nacional.',
+    text: `Cada praça tem seus vencedores, mesmo com poucos concorrentes. O nível estadual escolhe o destaque de cada estado.${SHOW_MUSIC ? ' Na música, que inclui São Paulo, há também um campeão nacional.' : ''}`,
     city: 'Cidade',
     cities: ['Anápolis', 'Aparecida de Goiânia', 'Goiânia', 'Jataí', 'Quirinópolis', 'Rio Verde'],
     items: [
-      { name: 'Estado', text: 'Goiás: todas as praças juntas. Nas categorias de música, também São Paulo.' },
-      { name: 'Nacional', text: 'Todas as praças e estados em que a Ummix Ads atua. Nesta edição, só nas categorias de música, que juntam Goiás e São Paulo. Nas demais, o nacional entra quando houver praças de mais de um estado na disputa.' },
+      { name: 'Estado', text: `Goiás: todas as praças juntas.${SHOW_MUSIC ? ' Nas categorias de música, também São Paulo.' : ''}` },
+      {
+        name: 'Nacional',
+        text: SHOW_MUSIC
+          ? 'Todas as praças e estados em que a Ummix Ads atua. Nesta edição, só nas categorias de música, que juntam Goiás e São Paulo. Nas demais, o nacional entra quando houver praças de mais de um estado na disputa.'
+          : 'Todas as praças e estados em que a Ummix Ads atua. O nacional entra quando houver praças de mais de um estado na disputa.',
+      },
     ],
   },
   voters: {
@@ -124,8 +132,8 @@ export const PRIZES = {
 }
 
 export const CATEGORY_LIST = {
-  title: 'As 26 categorias',
-  text: 'Dezesseis são apuradas pelos dados da plataforma e premiadas em cada cidade e em cada estado. Oito são decididas por votação, com uma votação separada em cada cidade e no estado. E duas, Melhor Atendimento Ummix Ads e Partner com Melhor Estratégia de Mídia, somam dados da plataforma e a nota de quem fez campanha em 2026. Abra uma categoria para ver quem concorre e votar.',
+  title: `As ${TOTAL} categorias`,
+  text: `${SHOW_MUSIC ? 'Dezesseis' : 'Onze'} são apuradas pelos dados da plataforma e premiadas em cada cidade e em cada estado. Oito são decididas por votação, com uma votação separada em cada cidade e no estado. E duas, Melhor Atendimento Ummix Ads e Partner com Melhor Estratégia de Mídia, somam dados da plataforma e a nota de quem fez campanha em 2026. Abra uma categoria para ver quem concorre e votar.`,
   filters: { audience: 'Filtrar por público', decision: 'Filtrar por forma de decisão', level: 'Filtrar por nível' },
   allAudiences: 'Todos',
   allDecisions: 'Todas',
@@ -153,7 +161,7 @@ export const CATEGORY = {
   voteWindow: 'A votação vai de **1º de janeiro a 28 de fevereiro de 2027**.',
   caseGate: { title: 'Inscreva o seu case', text: 'A inscrição sai em nome da conta do anunciante na Ummix Ads.' },
   caseWindow: 'As inscrições de case vão de **1º a 31 de janeiro de 2027**. A votação dos cases vai de **1º a 28 de fevereiro**.',
-  caseWaiting: 'Aguardando inscrições. Os cases inscritos de 1º a 31 de janeiro de 2027 que cumprirem os requisitos mínimos aparecem aqui para a votação, de 1º a 28 de fevereiro.',
+  caseWaiting: 'Aguardando a inscrição de cases. Ainda não há cases disponíveis para votação.',
   caseGuide: {
     title: 'Antes de começar',
     items: [
@@ -273,7 +281,7 @@ export const REGULATION = {
           table: {
             caption: 'As 26 categorias',
             headers: ['Público', 'Categoria', 'Critério', 'Decisão'],
-            rows: CATEGORIES.map(({ audience, name, criterion, decision }) => [audience, name, criterion, DECISIONS[decision].regulationLabel]),
+            rows: ALL_CATEGORIES.map(({ audience, name, criterion, decision }) => [audience, name, criterion, DECISIONS[decision].regulationLabel]),
           },
         },
         { text: '4.4. Volume mínimo: veículos concorrem a partir de 2 campanhas no ano-base. Nesta edição, agências e partners concorrem a partir de 1 campanha.' },

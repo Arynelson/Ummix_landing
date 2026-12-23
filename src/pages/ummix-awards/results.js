@@ -8,27 +8,18 @@ export const RESULTS_FOLDER = 'awards-resultados-2027'
 
 const PLACES = 3
 const REQUEST_TIMEOUT_MS = 15_000
-const LOGO_NAME = /^[a-z0-9-]+\.(png|svg|jpg|webp)$/
 // Partner and Melhor Atendimento also depend on the votes of the clients: they never show places here.
 const RANKED = new Set(CATEGORIES.filter(({ decision }) => decision === 'data').map(({ slug }) => slug))
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 const text = (value) => (typeof value === 'string' && value.trim() ? value.trim() : null)
 
-export function parseResults(file, baseUrl) {
+export function parseResults(file) {
   if (!isObject(file) || file.version !== 1 || !isObject(file.categories)) {
     throw new Error('Results file with an unknown version or format')
   }
 
-  const logoUrl = (logo) => (LOGO_NAME.test(logo ?? '') ? `${baseUrl}${RESULTS_FOLDER}/logos/${logo}` : null)
-  // logoOnDark: light logos need a dark background to be seen.
-  const company = (value) => (text(value?.name) ? { name: text(value.name), logo: logoUrl(value.logo), logoOnDark: value.logoOnDark === true } : null)
-  const winner = (value) => ({
-    ...company(value),
-    detail: text(value.detail),
-    agency: company(value.agency),
-    partner: company(value.partner),
-  })
+  const winner = ({ name, detail, agency, partner }) => ({ name: text(name), detail: text(detail), agency: text(agency), partner: text(partner) })
 
   const results = {}
   for (const [slug, category] of Object.entries(file.categories)) {
@@ -63,5 +54,5 @@ export async function loadResults(baseUrl, { fetchImpl = fetch } = {}) {
   const body = await response.text()
   // Some servers answer an HTML page with status 200 for a file that does not exist.
   if (body.trimStart().startsWith('<')) return null
-  return parseResults(JSON.parse(body), baseUrl)
+  return parseResults(JSON.parse(body))
 }
