@@ -11,6 +11,8 @@ const requiredRules = [
   'RewriteRule ^cashback/?$ /cashback.html [L]',
   'RewriteRule ^partner/?$  /partner.html  [L]',
   'RewriteRule ^premios/?$ /premios.html [L]',
+  'RewriteRule ^awards/?$ /awards.html [L]',
+  'RewriteRule ^ummix-awards/?$ https://www.ummix.com.br/awards [R=301,L]',
   'RewriteRule ^noticias/?$ /noticias.html [L]',
   'RewriteRule ^noticias/[a-z0-9-]+/?$ /noticias.html [L]',
   'RewriteRule ^monetize/?$ /monetize.html [L]',

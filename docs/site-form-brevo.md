@@ -1,6 +1,6 @@
 # Envio dos formulários do site por Brevo
 
-Os formulários de `/`, `/monetize`, `/partner` e `/lp/campanha` enviam JSON para `/api/site-form.php` no mesmo domínio. O PHP valida os dados, mantém os destinatários fixos e usa a API transacional do Brevo. Nenhuma chave é enviada ao navegador.
+Os formulários de `/`, `/monetize`, `/partner`, `/lp/campanha` e `/awards` enviam JSON para `/api/site-form.php` no mesmo domínio. O PHP valida os dados, mantém os destinatários fixos e usa a API transacional do Brevo. Nenhuma chave é enviada ao navegador.
 
 ## Configuração na Locaweb
 
@@ -65,6 +65,6 @@ Para publicar somente esta integração, substitua `public_html/api/site-form.ph
 
 ## Validação local da integração
 
-Execute `node scripts/verify-site-form.mjs CAMINHO_DO_PHP_CLI`. O script inicia uma cópia temporária do PHP real, substituindo apenas as chamadas cURL por respostas simuladas. Os arquivos privados usam valores fictícios; nenhuma mensagem ou registro real é enviado. O teste cobre onze cenários: criação, resposta de registro existente, resposta qualificadora "não" e telefone de dez dígitos, API 401, timeout, resposta inválida, token ausente, falha da Brevo, formulário de contato, honeypot e telefone inválido. Também verifica que o token não aparece na resposta ao navegador nem nos logs PHP.
+Execute `node scripts/verify-site-form.mjs CAMINHO_DO_PHP_CLI`. O script inicia uma cópia temporária do PHP real, substituindo apenas as chamadas cURL por respostas simuladas. Os arquivos privados usam valores fictícios; nenhuma mensagem ou registro real é enviado. O teste cobre treze cenários: criação, resposta de registro existente, resposta qualificadora "não" e telefone de dez dígitos, API 401, timeout, resposta inválida, token ausente, falha da Brevo, formulário de contato, honeypot e telefone inválido. Também verifica que o token não aparece na resposta ao navegador nem nos logs PHP.
 
 Esses testes validam o contrato e as regras do PHP. Depois do upload, confirme um envio real na Locaweb, `preRegistrationSaved: true`, o ID retornado pela API e a chegada do e-mail para verificar a comunicação entre os servidores.

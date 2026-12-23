@@ -68,6 +68,8 @@ try {
     { name: 'missing_token', saved: false, code: 'pre_registration_token_invalid' },
     { name: 'mail_401', status: 502 },
     { name: 'contact', fields: { _form_type: 'contact' } },
+    { name: 'awards_contact', fields: { _form_type: 'awards_contact', phone: undefined, subject: 'Votação', message: 'Como voto?' } },
+    { name: 'awards_contact_no_message', fields: { _form_type: 'awards_contact', subject: 'Votação', message: '' }, status: 422 },
     { name: 'honeypot', fields: { website: 'bot' }, accepted: false },
     { name: 'bad_phone', fields: { phone: '123' }, status: 422 },
   ]
@@ -99,9 +101,9 @@ try {
     const requests = calls ? calls.split('\n').map((line) => JSON.parse(line)) : []
     const api = requests.filter((call) => call.url.includes('/pre-registrations'))
     const mail = requests.filter((call) => call.url.includes('brevo.com'))
-    const skipped = ['honeypot', 'bad_phone'].includes(scenario.name)
+    const skipped = ['honeypot', 'bad_phone', 'awards_contact_no_message'].includes(scenario.name)
     assert.equal(mail.length, skipped ? 0 : 1, scenario.name)
-    assert.equal(api.length, skipped || ['contact', 'missing_token'].includes(scenario.name) ? 0 : 1, scenario.name)
+    assert.equal(api.length, skipped || ['contact', 'awards_contact', 'missing_token'].includes(scenario.name) ? 0 : 1, scenario.name)
     if (api.length) {
       assert.deepEqual(api[0].payload, {
         fullName: 'Maria Silva', email: 'maria@example.test',
@@ -112,6 +114,11 @@ try {
         ['X-Service-Token: fixture-service-token'])
       assert.equal(api[0].tls, true)
       assert.equal(api[0].redirects, false)
+    }
+    if (scenario.name === 'awards_contact') {
+      assert.deepEqual(mail[0].payload.cc, [{ email: 'falecoma@ummix.com.br' }])
+      assert(mail[0].payload.textContent.includes('Assunto: Votação'))
+      assert(mail[0].payload.textContent.includes('Mensagem: Como voto?'))
     }
     if (mail.length) {
       assert.equal(mail[0].payload.replyTo.email, 'maria@example.test')
@@ -134,7 +141,7 @@ try {
   for (const privateValue of ['fixture-service-token', 'fixture-brevo-key', 'maria@example.test', 'private-upstream-marker']) {
     assert(!logs.includes(privateValue), 'Private data leaked to PHP logs.')
   }
-  console.log('Site form verified: 11 scenarios with mocked API and Brevo.')
+  console.log('Site form verified: 13 scenarios with mocked API and Brevo.')
 } finally {
   if (server?.pid && server.exitCode === null) {
     const exited = new Promise((resolveExit) => server.once('exit', resolveExit))

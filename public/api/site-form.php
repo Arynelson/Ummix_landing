@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Same-origin endpoint for the four public forms. The Brevo key is loaded only on the server.
+// Same-origin endpoint for the five public forms. The Brevo key is loaded only on the server.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('X-Content-Type-Options: nosniff');
@@ -195,6 +195,13 @@ $forms = [
             'conheceAudiencia' => 'Conhece a audiência', 'audienciaMensal' => 'Audiência mensal',
             'consentimento' => 'Consentimento', 'origem' => 'Origem',
         ],
+    ],
+    'awards_contact' => [
+        'subject' => 'Ummix | Ummix Awards 2027',
+        'name_field' => 'name',
+        'cc' => ['falecoma@ummix.com.br'],
+        'required' => ['name', 'email', 'subject', 'message'],
+        'fields' => ['name' => 'Nome', 'email' => 'E-mail', 'company' => 'Empresa', 'subject' => 'Assunto', 'message' => 'Mensagem'],
     ],
 ];
 if (!is_string($formType) || !isset($forms[$formType])) {

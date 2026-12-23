@@ -16,6 +16,7 @@ export default defineConfig({
         investors: resolve(__dirname, 'investidores.html'),
         awards: resolve(__dirname, 'premios.html'),
         news: resolve(__dirname, 'noticias.html'),
+        ummixAwards: resolve(__dirname, 'awards.html'),
         campaignLanding: resolve(__dirname, 'lp/campanha.html'),
         english: resolve(__dirname, 'en/index.html'),
         englishCashback: resolve(__dirname, 'en/cashback.html'),

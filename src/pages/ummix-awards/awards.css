@@ -1,0 +1,44 @@
+/* Ummix Awards 2027: pieces of this page that the design system (src/ds) does not cover. */
+.awards-kicker {
+  color: var(--text-brand);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.awards-on-dark .awards-kicker {
+  color: var(--red-300);
+}
+
+.awards-on-dark :focus-visible {
+  outline-color: #ffffff;
+}
+
+.awards-notice::backdrop {
+  background: var(--overlay);
+}
+
+html:has(.awards-notice[open]) {
+  overflow: hidden;
+}
+
+.awards-regulation summary {
+  list-style: none;
+}
+
+.awards-regulation summary::-webkit-details-marker {
+  display: none;
+}
+
+.awards-regulation details[open] > summary .awards-chevron {
+  transform: rotate(180deg);
+}
+
+/* Not display:none, so simple bots still see and fill the field. */
+.awards-honeypot {
+  position: absolute;
+  left: -10000px;
+}
