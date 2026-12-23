@@ -53,6 +53,8 @@ const requiredInBundle = [
   ['platform notice dialog', 'awards-notice-title'],
   ['contestants API path', '/awards/2027/public/contestants'],
   ['empty state text', 'Concorrentes em breve'],
+  ['results file path', 'awards-resultados-2027'],
+  ['text shown before the results', 'Resultado em 1º de janeiro'],
   ['contact form type', 'awards_contact'],
 ]
 for (const [label, needle] of requiredInBundle) {
@@ -61,8 +63,8 @@ for (const [label, needle] of requiredInBundle) {
 
 check(/vote:\s*["'`]\/awards["'`]/.test(bundle), 'the "Votar" link must return to /awards on the platform')
 
-// Top bar and hero each render a "Votar" trigger.
-check((bundle.match(/["']?data-awards-trigger["']?:\s*["'`]vote["'`]/g) ?? []).length >= 2, 'the top bar and the hero must each have a "Votar" trigger')
+// The results are uploaded by hand on January 1st: they must never travel with the build (spec 035, D-31).
+check(!existsSync(resolve(outputDir, 'awards-resultados-2027')), 'dist must not have the awards-resultados-2027 folder')
 
 const htaccessPath = resolve(outputDir, '.htaccess')
 check(existsSync(htaccessPath) && readFileSync(htaccessPath, 'utf8').includes('RewriteRule ^awards/?$ /awards.html [L]'),

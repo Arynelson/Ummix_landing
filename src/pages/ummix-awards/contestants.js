@@ -11,6 +11,8 @@ const CITY_LABELS = {
   'rio-verde': 'Rio Verde',
 }
 
+export const CITY_SLUGS = Object.keys(CITY_LABELS)
+
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 
 const byDisplayName = (a, b) =>

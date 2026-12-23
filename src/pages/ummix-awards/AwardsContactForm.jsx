@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { pushDataLayerEvent } from '../../services/analytics'
 import { submitForm } from '../../services/formSubmit'
 import { CONTACT } from './awards-content.js'
-import { BUTTON } from './button-styles.js'
 import { buildContactPayload, INITIAL_CONTACT } from './contact.js'
 
 const FIELD = 'min-h-12 w-full rounded-lg border border-ink-900/50 bg-white px-4 text-base text-ink-900'
@@ -50,7 +49,7 @@ export default function AwardsContactForm() {
           <h3 className="text-xl font-semibold">{CONTACT.successTitle}</h3>
           <p className="mt-2 text-ink-600">{CONTACT.successText}</p>
         </div>
-        <button type="button" onClick={startAnother} className={`${BUTTON.outlineDark} mt-6`}>{CONTACT.sendAnother}</button>
+        <button type="button" onClick={startAnother} className="aw-btn aw-btn-dark mt-6">{CONTACT.sendAnother}</button>
       </div>
     )
   }
@@ -87,7 +86,7 @@ export default function AwardsContactForm() {
       </div>
       <div className="sm:col-span-2">
         {status === 'error' ? <p role="alert" className="mb-4 text-sm font-semibold text-red-600">{CONTACT.error}</p> : null}
-        <button type="submit" disabled={status === 'submitting'} className={`${BUTTON.primary} disabled:cursor-not-allowed disabled:opacity-70`}>
+        <button type="submit" disabled={status === 'submitting'} className="aw-btn aw-btn-primary">
           {status === 'submitting' ? CONTACT.submitting : CONTACT.submit}
         </button>
       </div>

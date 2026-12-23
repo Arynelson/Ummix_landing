@@ -3,8 +3,12 @@ import { describe, it } from 'node:test'
 
 import { buildPlatformLinks } from '../src/pages/ummix-awards/links.js'
 import { cityLabel, fileUrl, groupContestants, initials } from '../src/pages/ummix-awards/contestants.js'
-import { scrollToHash } from '../src/pages/ummix-awards/scroll-to-hash.js'
-import { AWARDS, CATEGORIES, REGULATION } from '../src/pages/ummix-awards/awards-content.js'
+import { CALENDAR, DELIVERY, HOME, REGULATION } from '../src/pages/ummix-awards/awards-content.js'
+import { stepStatus, todayInBrasilia } from '../src/pages/ummix-awards/calendar.js'
+import { CATEGORIES } from '../src/pages/ummix-awards/categories.js'
+import { heroSpectrum, heroTrophy } from '../src/pages/ummix-awards/hero-art.js'
+import { loadResults, parseResults } from '../src/pages/ummix-awards/results.js'
+import { parseRoute } from '../src/pages/ummix-awards/routes.js'
 
 const APP_URL = 'https://app.ummix.com.br'
 const API_URL = 'https://app.ummix.com.br/api'
@@ -133,38 +137,155 @@ describe('fileUrl', () => {
   })
 })
 
-describe('scrollToHash', () => {
-  const fakeDocument = (ids) => {
-    const calls = []
-    const getElementById = (id) => (ids.includes(id) ? { scrollIntoView: (options) => calls.push([id, options]) } : null)
-    return { calls, getElementById }
-  }
-
-  it('jumps to the section of a direct link such as /awards#regulamento', () => {
-    const doc = fakeDocument(['regulamento'])
-    scrollToHash('#regulamento', doc)
-    assert.deepEqual(doc.calls, [['regulamento', { behavior: 'instant' }]])
+describe('parseRoute', () => {
+  it('opens each view by its address', () => {
+    assert.deepEqual(parseRoute(''), { view: 'home' })
+    assert.deepEqual(parseRoute('#inicio'), { view: 'home' })
+    assert.deepEqual(parseRoute('#categorias'), { view: 'categories' })
+    assert.deepEqual(parseRoute('#regulamento'), { view: 'regulation' })
+    assert.deepEqual(parseRoute('#contato'), { view: 'contact' })
+    assert.deepEqual(parseRoute('#categoria-melhor-vt'), { view: 'category', slug: 'melhor-vt' })
   })
 
-  it('does nothing without a hash, with an unknown one or with a malformed one', () => {
-    const doc = fakeDocument(['regulamento', ''])
-    for (const hash of ['', '#', '#outro', '#%E0%A4%A']) scrollToHash(hash, doc)
-    assert.deepEqual(doc.calls, [])
+  it('opens the view that has the section of a direct link', () => {
+    assert.deepEqual(parseRoute('#reg-5'), { view: 'regulation', anchor: 'reg-5' })
+    assert.deepEqual(parseRoute('#calendario'), { view: 'home', anchor: 'calendario' })
+    assert.deepEqual(parseRoute('#premiacao'), { view: 'home', anchor: 'premiacao' })
+  })
+
+  it('falls back on unknown or malformed addresses', () => {
+    assert.deepEqual(parseRoute('#categoria-nao-existe'), { view: 'categories' })
+    for (const hash of ['#', '#outro', '#%E0%A4%A', '#reg-9']) assert.deepEqual(parseRoute(hash), { view: 'home' })
   })
 })
 
-describe('voting rule of the 21/12 regulation (spec 035, D-19)', () => {
-  const { sections } = REGULATION
-  const item = (number) => sections.flatMap(({ items }) => items).find((text) => text.startsWith(`${number}. `))
+describe('calendar status', () => {
+  it('uses the Brasilia date, not the visitor time zone', () => {
+    assert.equal(todayInBrasilia(new Date('2027-01-01T02:59:00Z')), '2026-12-31')
+    assert.equal(todayInBrasilia(new Date('2027-01-01T03:00:00Z')), '2027-01-01')
+  })
 
-  it('has no trace of the old 1 to 10 grades in the vote categories', () => {
+  it('marks past, current and future steps', () => {
+    const step = { start: '2027-02-01', end: '2027-02-28' }
+    assert.equal(stepStatus(step, '2027-01-31'), 'next')
+    assert.equal(stepStatus(step, '2027-02-01'), 'current')
+    assert.equal(stepStatus(step, '2027-02-28'), 'current')
+    assert.equal(stepStatus(step, '2027-03-01'), 'done')
+  })
+})
+
+describe('hero art', () => {
+  it('draws the trophy and the bars with stable squares', () => {
+    assert.ok(heroTrophy().length > 100)
+    assert.ok(heroSpectrum().length > 200)
+    for (const { x, y } of [...heroTrophy(), ...heroSpectrum()]) assert.ok(x >= 0 && y >= 0)
+    assert.deepEqual(heroSpectrum(), heroSpectrum())
+  })
+})
+
+describe('results file (spec 035, D-31)', () => {
+  const place = (name) => ({ name })
+  const file = {
+    version: 1,
+    categories: {
+      'radio-do-ano': { note: 'Nota de teste', levels: { goias: [place('Rádio A'), place('Rádio B')], jatai: [place('Rádio C')] } },
+      'musica-do-ano-no-radio': { pending: 'Em apuração.' },
+    },
+  }
+  const answer = (body, { status = 200 } = {}) => async () => ({ ok: status < 400, status, text: async () => (typeof body === 'string' ? body : JSON.stringify(body)) })
+
+  it('is asked again on every visit, from the folder next to the page', async () => {
+    let request
+    await loadResults('/', { fetchImpl: async (url, options) => { request = { url, options }; return answer(file)() } })
+    assert.equal(request.url, '/awards-resultados-2027/resultados.json')
+    assert.equal(request.options.cache, 'no-cache')
+  })
+
+  it('answers null while the file is not on the server', async () => {
+    assert.equal(await loadResults('/', { fetchImpl: answer('', { status: 404 }) }), null)
+    assert.equal(await loadResults('/', { fetchImpl: answer('<!doctype html><html></html>') }), null)
+  })
+
+  it('rejects on server errors and on a broken file', async () => {
+    await assert.rejects(loadResults('/', { fetchImpl: answer('', { status: 503 }) }), /503/)
+    await assert.rejects(loadResults('/', { fetchImpl: answer('{"version": 1,') }))
+    await assert.rejects(loadResults('/', { fetchImpl: answer({ version: 2, categories: {} }) }), /version/)
+  })
+
+  it('keeps the order of the places and reads pending categories', async () => {
+    const results = await loadResults('/', { fetchImpl: answer(file) })
+    assert.deepEqual(results['radio-do-ano'].levels.goias.map(({ name }) => name), ['Rádio A', 'Rádio B'])
+    assert.equal(results['radio-do-ano'].note, 'Nota de teste')
+    assert.equal(results['musica-do-ano-no-radio'].pending, 'Em apuração.')
+  })
+
+  it('never shows a place in the categories without ranking, nor more than three places', () => {
+    const four = ['A', 'B', 'C', 'D'].map(place)
+    const results = parseResults({
+      version: 1,
+      categories: {
+        'partner-com-melhor-estrategia-de-midia': { levels: { goias: four } },
+        'melhor-atendimento-ummix-ads': { levels: { goias: four } },
+        'melhor-vt': { levels: { goias: four } },
+        'nao-existe': { levels: { goias: four } },
+        'tv-do-ano': { levels: { goias: four, marte: four, jatai: [] } },
+      },
+    }, '/')
+    assert.deepEqual(Object.keys(results), ['tv-do-ano'])
+    assert.deepEqual(Object.keys(results['tv-do-ano'].levels), ['goias'])
+    assert.equal(results['tv-do-ano'].levels.goias.length, 3)
+  })
+
+  it('accepts only logos from its own folder', () => {
+    const [first, second] = parseResults({
+      version: 1,
+      categories: { 'tv-do-ano': { levels: { goias: [{ name: 'A', logo: 'logo-a.png' }, { name: 'B', logo: '../../x.png' }] } } },
+    }, '/')['tv-do-ano'].levels.goias
+    assert.equal(first.logo, '/awards-resultados-2027/logos/logo-a.png')
+    assert.equal(second.logo, null)
+  })
+})
+
+describe('the 26 categories', () => {
+  const by = (decision) => CATEGORIES.filter((category) => category.decision === decision)
+
+  it('splits into 16 by data, 8 by vote and 2 mixed', () => {
+    assert.equal(CATEGORIES.length, 26)
+    assert.equal(new Set(CATEGORIES.map(({ slug }) => slug)).size, 26)
+    assert.deepEqual([by('data').length, by('vote').length, by('mixed').length], [16, 8, 2])
+    assert.deepEqual(CATEGORIES.filter(({ submitsCase }) => submitsCase).map(({ slug }) => slug), ['campanha-do-ano'])
+  })
+
+  it('uses the slugs of the platform in the vote categories (spec 035, section 6)', () => {
+    assert.deepEqual(by('vote').map(({ slug }) => slug).sort(), [
+      'campanha-do-ano', 'gestor-ou-empresario-com-visao-de-marketing', 'melhor-spot-de-radio', 'melhor-spot-de-radio-de-instituicao',
+      'melhor-vt', 'profissional-de-marketing-do-ano', 'profissional-de-midia-do-ano', 'profissional-de-veiculo-do-ano',
+    ])
+  })
+
+  it('explains the rule of every category', () => {
+    for (const { slug, rule } of CATEGORIES) assert.ok(rule.length > 0 && rule.every((block) => block.text || block.list), slug)
+  })
+
+  it('lists the contestants of the mixed categories in alphabetical order', () => {
+    for (const { slug, contestants } of by('mixed')) {
+      const names = contestants.map(({ name }) => name)
+      assert.ok(names.length > 1, slug)
+      assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'pt-BR')))
+    }
+  })
+})
+
+describe('regulation (spec 035, D-19, D-21, D-31)', () => {
+  const texts = REGULATION.sections.flatMap(({ blocks }) => blocks.map(({ text }) => text).filter(Boolean))
+  const item = (number) => texts.find((text) => text.startsWith(`${number}. `))
+
+  it('has no trace of the old 1 to 10 grades in the voting texts', () => {
     const votingTexts = [
-      JSON.stringify(CATEGORIES.items),
-      JSON.stringify(CATEGORIES.voters),
-      CATEGORIES.description,
+      ...CATEGORIES.filter(({ decision }) => decision === 'vote').map(({ rule }) => JSON.stringify(rule)),
+      JSON.stringify(HOME.voters),
       item('3.4'),
-      sections.find(({ id }) => id === 'reg-5').intro,
-      ...sections.find(({ id }) => id === 'reg-5').items,
+      ...['5.1', '5.2', '5.3', '5.4', '5.5', '5.6', '5.7'].map(item),
     ]
     for (const text of votingTexts) {
       assert.doesNotMatch(text, /1 a 10|nota média|notas médias|dão nota|dá uma nota|a nota |Essas notas|Nota final/)
@@ -176,14 +297,24 @@ describe('voting rule of the 21/12 regulation (spec 035, D-19)', () => {
     assert.match(item('5.5'), /40% dos votos dos usuários e 20% dos votos do júri fica com 30%/)
     assert.match(item('5.5'), /Empate: vence quem teve mais votos do júri convidado/)
     assert.match(item('5.6'), /Esses votos são descartados/)
-    for (const { slug, how } of CATEGORIES.items) {
-      assert.match(how, slug === 'campanha-do-ano' ? /de 1º a 28 de fevereiro de 2027/ : /de 1º de janeiro a 28 de fevereiro de 2027/)
-    }
+  })
+
+  it('lets a professional ask to have the name removed (item 2.2)', () => {
+    assert.ok(item('2.2').endsWith('O profissional que não quiser aparecer na página pode pedir a retirada do seu nome à Comissão Organizadora.'))
+  })
+
+  it('promises the data results on January 1st (item 4.6)', () => {
+    assert.match(item('4.6'), /divulgado na página do prêmio em 1º de janeiro de 2027, com 1º, 2º e 3º lugar/)
+  })
+
+  it('lists the 26 categories and the calendar in tables', () => {
+    const tables = REGULATION.sections.flatMap(({ blocks }) => blocks).filter(({ table }) => table).map(({ table }) => table)
+    assert.ok(tables.some(({ rows }) => rows.length === 26))
+    assert.ok(tables.some(({ rows }) => rows.length === CALENDAR.steps.length && rows.at(-1)[1] === '10 de março de 2027'))
   })
 
   it('says the honorees are announced as soon as they are confirmed', () => {
     assert.match(item('6.4'), /anunciados assim que confirmados/)
-    const honor = AWARDS.items.find(({ title }) => title === 'Homenagem Ummix Ads')
-    assert.doesNotMatch(honor.text, /só no evento/)
+    assert.match(JSON.stringify(DELIVERY), /anunciados assim que confirmados/)
   })
 })
